@@ -219,15 +219,18 @@ function ProcessRibbon({ workflow }) {
   );
 }
 
-const HERO_INSTALL_PROMPT = `# Install the OpenSOP CLI (local-first, no account required)
-curl -fsSL https://raw.githubusercontent.com/Chosen9115/opensop/main/cli/bin/opensop -o opensop && chmod +x opensop
-./opensop run morning-briefing.sop.json`;
+const HERO_INSTALL_CMD = `# Install (bash 4+ and jq required; read the file before you run it)
+curl -fsSL https://raw.githubusercontent.com/Chosen9115/opensop/main/cli/bin/opensop \\
+  -o opensop && chmod +x opensop
+
+# Turn a process you already run into an OpenSOP process
+./opensop onboard`;
 
 function HeroPaste() {
   const [copied, setCopied] = useState2(false);
   const onCopy = () => {
     if (!navigator.clipboard) return;
-    navigator.clipboard.writeText(HERO_INSTALL_PROMPT).then(() => {
+    navigator.clipboard.writeText(HERO_INSTALL_CMD).then(() => {
       setCopied(true);
       setTimeout(() => setCopied(false), 1600);
     });
@@ -235,12 +238,12 @@ function HeroPaste() {
   return (
     <div className="ed-hero-paste">
       <div className="ed-paste-eb">
-        <span className="ed-paste-arrow">▷</span> Install the CLI locally — no server, no account
-        <span className="ed-paste-hint">— one curl, then opensop run</span>
+        <span className="ed-paste-arrow">&#9655;</span> Install the CLI -- one file, no server, no account
+        <span className="ed-paste-hint">-- then opensop onboard</span>
       </div>
       <div className="ed-paste-body">
-        <pre className="ed-paste-code">{HERO_INSTALL_PROMPT}</pre>
-        <button className={`ed-paste-copy ${copied ? "is-copied" : ""}`} onClick={onCopy} aria-label="Copy install prompt">
+        <pre className="ed-paste-code">{HERO_INSTALL_CMD}</pre>
+        <button className={`ed-paste-copy ${copied ? "is-copied" : ""}`} onClick={onCopy} aria-label="Copy install command">
           {copied ? "Copied" : "Copy"}
         </button>
       </div>
@@ -248,13 +251,17 @@ function HeroPaste() {
   );
 }
 
-const HERO_DISCOVER_PROMPT = `Help me uncover the procedures my team repeats that would benefit from a deterministic gate around LLM calls. For each, sketch what it would look like as an OpenSOP process file — steps, gates, receipts. End with a comparison table per procedure: time, cost, reliability, token spend — today vs with OpenSOP, multiplier called out. Spec: https://github.com/Chosen9115/opensop/blob/main/SPEC.md`;
+const HERO_BENCH_CMD = `opensop bench
+# Runs the same task three ways and scores each arm.
+# Task: extract action items from meeting notes.
+# n=10 runs, 3 arms: skill / json-only / openSOP
+# Add ANTHROPIC_API_KEY for a live run, or use --stub offline.`;
 
 function HeroCli() {
   const [copied, setCopied] = useState2(false);
   const onCopy = () => {
     if (!navigator.clipboard) return;
-    navigator.clipboard.writeText(HERO_DISCOVER_PROMPT).then(() => {
+    navigator.clipboard.writeText("opensop bench").then(() => {
       setCopied(true);
       setTimeout(() => setCopied(false), 1600);
     });
@@ -262,12 +269,12 @@ function HeroCli() {
   return (
     <div className="ed-hero-cli">
       <div className="ed-paste-eb">
-        <span className="ed-paste-arrow">▷</span> See where your team already has repeatable processes
-        <span className="ed-paste-hint">— same agent, same chat</span>
+        <span className="ed-paste-arrow">&#9655;</span> Run the 3-arm reliability benchmark yourself
+        <span className="ed-paste-hint">-- opensop bench, ~minutes, your machine</span>
       </div>
       <div className="ed-paste-body">
-        <pre className="ed-paste-code">{HERO_DISCOVER_PROMPT}</pre>
-        <button className={`ed-paste-copy ${copied ? "is-copied" : ""}`} onClick={onCopy} aria-label="Copy discovery prompt">
+        <pre className="ed-paste-code">{HERO_BENCH_CMD}</pre>
+        <button className={`ed-paste-copy ${copied ? "is-copied" : ""}`} onClick={onCopy} aria-label="Copy bench command">
           {copied ? "Copied" : "Copy"}
         </button>
       </div>
@@ -299,14 +306,20 @@ function EditorialPage({ tweaks, setTweak }) {
           </span>
         </div>
         <nav className="ed-nav-c">
-          <a href="#why">Why</a><a href="https://github.com/Chosen9115/opensop/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">Spec v0.6</a><a href="#workflows">Workflows</a><a href="#audit">Audit</a><a href="https://github.com/Chosen9115/opensop/tree/main/docs" target="_blank" rel="noopener noreferrer">Docs</a>
+          <a href="#problems">Problems</a>
+          <a href="#for-you">Who it's for</a>
+          <a href="#why-not">Why not X</a>
+          <a href="#proof">Proof</a>
+          <a href="https://github.com/Chosen9115/opensop/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">Spec v0.7</a>
+          <a href="https://github.com/Chosen9115/opensop/tree/main/docs" target="_blank" rel="noopener noreferrer">Docs</a>
         </nav>
         <div className="ed-nav-r">
           <a className="ed-nav-link" href="#runtimes">CLI vs server</a>
-          <a className="ed-nav-cta" href="https://github.com/Chosen9115/opensop" target="_blank" rel="noopener noreferrer">★ Star{starsLabel ? " · " + starsLabel : ""}</a>
+          <a className="ed-nav-cta" href="https://github.com/Chosen9115/opensop" target="_blank" rel="noopener noreferrer">&#9733; Star{starsLabel ? " · " + starsLabel : ""}</a>
         </div>
       </header>
 
+      {/* HERO */}
       <section className="ed-hero">
         <img
           className="ed-hero-illu"
@@ -323,20 +336,23 @@ function EditorialPage({ tweaks, setTweak }) {
           <span className="ed-eb-sep">/</span>
           <span>Process as Infrastructure for agentic processes</span>
           <span className="ed-eb-sep">/</span>
-          <span>CLI v0.8.0 · spec v0.6</span>
+          <span>SPEC v0.7 · Apache 2.0</span>
         </div>
         <h1 className="ed-hero-h">
-          A process is a <span className="ed-italic">file</span>.<br />
-          Declare it, version it, run it locally.
+          The model is nondeterministic.<br />
+          Your process <span className="ed-italic">shouldn't be</span>.
         </h1>
         <p className="ed-hero-sub">
-          Like Terraform for cloud resources — but for agentic processes. Write a <code>.sop.json</code>, run it with the local CLI, get an auditable receipt. The server is optional and pluggable.
+          OpenSOP packages an agent's process as a <strong>file in your repo</strong> — same steps, same output contract, a receipt for every run. Version it, fork it, run it anywhere. One bash file, no server, no account.
+        </p>
+        <p className="ed-hero-sub">
+          <strong>Docker did this for environments; OpenSOP does it for procedures.</strong> Docker pins the bits — OpenSOP pins the <strong>steps, the output schema, and the audit trail</strong>. And when a step can't meet its contract, the run <strong>stops and says so</strong> instead of improvising.
         </p>
         <div className="ed-hero-row">
-          <a className="ed-btn ed-btn-dark" href="https://github.com/Chosen9115/opensop" target="_blank" rel="noopener noreferrer">★ Standard + CLI on GitHub</a>
-          <a className="ed-btn ed-btn-ghost" href="https://github.com/Chosen9115/opensop/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">Read spec v0.6 →</a>
+          <a className="ed-btn ed-btn-dark" href="https://github.com/Chosen9115/opensop" target="_blank" rel="noopener noreferrer">&#9733; Standard + CLI on GitHub</a>
+          <a className="ed-btn ed-btn-ghost" href="https://github.com/Chosen9115/opensop/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">Read spec v0.7 &rarr;</a>
           <span className="ed-hero-meta">
-            <span className="ed-pulse" /> CLI v0.8.0 · Apache 2.0 · local-first
+            <span className="ed-pulse" /> Apache 2.0 · local-first · pre-1.0
           </span>
         </div>
 
@@ -384,140 +400,265 @@ function EditorialPage({ tweaks, setTweak }) {
         </div>
       </section>
 
-      <section className="ed-quote">
-        <blockquote>
-          &ldquo;Terraform is to cloud resources what OpenSOP is to agentic processes.&rdquo;
-        </blockquote>
-      </section>
-
-      <section className="ed-section ed-section-why" id="why">
+      {/* 3 PROBLEMS */}
+      <section className="ed-section ed-section-why" id="problems">
         <div className="ed-sec-head">
-          <span className="ed-sec-num">01b</span>
-          <h2 className="ed-sec-h">Why we built this.</h2>
-          <p className="ed-sec-sub">We got tired of agents claiming they did things when they hadn't, and noticed most of what we'd asked them to do was deterministic in the first place. OpenSOP defines the deterministic parts as a process file — auditable, reliable, cheaper than tokens — and reserves agents for what genuinely needs intelligence.</p>
+          <span className="ed-sec-num">01</span>
+          <h2 className="ed-sec-h">Three things are biting you.</h2>
+          <p className="ed-sec-sub">You're building on agents. These problems don't go away by upgrading the model.</p>
         </div>
         <div className="ed-why-scene">
           <div className="ed-why-col">
-            <h3>Without a process file.</h3>
-            <p>The Calendar API times out at 07:51:34. The agent doesn't say that. It says <em>"your schedule looks clear this morning — no urgent meetings flagged."</em> You start your day assuming you're free. You had two meetings. You missed them. No exception thrown, no log entry — just absence of data laundered into a clean sentence.</p>
+            <h3>Reliability.</h3>
+            <p>The demo worked. The 400th run gave a different answer, a different shape, or a confident lie. You can't put your name on output that changes every run.</p>
+            <p><strong>OpenSOP's answer:</strong> A process declares its steps; each declares what it requires and returns; outputs validate against a schema. When a step can't meet its contract, the runtime <strong>stops</strong> — it never asks the LLM to launder the gap. Prove the gain yourself: <code>opensop bench</code>.</p>
           </div>
           <div className="ed-why-col">
-            <h3>With OpenSOP.</h3>
-            <p>That briefing is a process. Five steps, each a deterministic CLI fetch with a required <code>success: true</code> output. Calendar fails at step three; the process halts. You get back exactly what was collected — <em>"Slack (3 unread DMs), Gmail (14 threads), Calendar unavailable at 07:51:34, Notion + Circleback skipped, synthesis not run"</em> — with a receipt. Honest, partial, useful.</p>
+            <h3>Portability.</h3>
+            <p>The "skill" is trapped in a prompt and a specific setup. Move it and you rebuild everything. It isn't a file you can ship.</p>
+            <p><strong>OpenSOP's answer:</strong> It's a <strong>plain file in your repo.</strong> Nothing to export, nothing to migrate — <strong>git is the versioning.</strong> Fork it, ship it in a commit. Runs on the local CLI with no account; the server is optional.</p>
+          </div>
+          <div className="ed-why-col">
+            <h3>Auditability.</h3>
+            <p>An agent did something wrong in production and there's no trace of which step. No receipts, no way to prove what happened.</p>
+            <p><strong>OpenSOP's answer:</strong> Every run writes <strong>append-only receipts</strong> (<code>manifest.json</code> / <code>audit.jsonl</code> / <code>context.json</code>) to your repo — not another dashboard. <code>opensop ps</code> and <code>opensop watch</code> show what's running, scheduled, and last-status, in your terminal.</p>
+          </div>
+        </div>
+        <p className="ed-sample-meta" style={{ marginTop: "1.5rem" }}>
+          OpenSOP fixes the <em>procedure</em>, the <em>output contract</em>, and the <em>audit trail</em> — not the laws of nondeterminism. An LLM step still calls a model; what changes is that its output must conform, the step stops if it can't, and every run leaves a receipt.
+        </p>
+      </section>
+
+      {/* 3 AVATARS */}
+      <section className="ed-section ed-section-worker" id="for-you">
+        <div className="ed-sec-head">
+          <span className="ed-sec-num">02</span>
+          <h2 className="ed-sec-h">Who it's for.</h2>
+          <p className="ed-sec-sub">Three scenarios where the problems above become expensive.</p>
+        </div>
+        <div className="ed-three">
+          <div className="ed-three-col">
+            <h3>You sell agents.</h3>
+            <p>Your customers don't churn because your agent is dumb — they churn because it's <em>unreliable</em>: it worked in the demo and drifted in production, and one day an ops lead pasted the wrong output into a shared channel.</p>
+            <p>Ship processes that are reproducible and auditable, and that <strong>stop instead of lying</strong> when a step can't meet its contract.</p>
+            <p><strong>Prove reliability before you ship: <code>opensop bench</code>.</strong></p>
+          </div>
+          <div className="ed-three-col">
+            <h3>You run an AI-transformation practice.</h3>
+            <p>You take a client's messy skill and make it real. <code>opensop onboard</code> it, <code>opensop bench</code> it, and hand the client a <strong>before/after reliability report</strong> you can invoice against.</p>
+            <p>What you leave behind is a <strong>file the client owns</strong> — a process in their repo that survives your handoff — not a prompt that rots after you're gone.</p>
+          </div>
+          <div className="ed-three-col">
+            <h3>You're a CTO or AI director already running agents.</h3>
+            <p>It's 2am, an agent misfired in prod, and there's no trace of which step. OpenSOP <strong>wraps what you already run</strong> — it's a format + contract, not another orchestrator or dashboard to migrate to.</p>
+            <p>Receipts land in your repo. <code>opensop onboard</code> an existing skill and bench it in ~10 minutes. One auditable file, checksum-verified install, no daemon.</p>
           </div>
         </div>
       </section>
 
-      <section className="ed-section ed-section-sample" id="sample">
+      {/* WHY NOT X */}
+      <section className="ed-section ed-section-vs" id="why-not">
         <div className="ed-sec-head">
-          <span className="ed-sec-num">02</span>
-          <h2 className="ed-sec-h">What our agent surfaced.</h2>
-          <p className="ed-sec-sub">We ran the prompt above on our own codebase. Where today and OpenSOP read the same, Claude is the bottleneck — not the process definition. The wins concentrate in failure modes, debugging, and replay.</p>
+          <span className="ed-sec-num">03</span>
+          <h2 className="ed-sec-h">Why not X / how it fits.</h2>
+          <p className="ed-sec-sub">OpenSOP is a <strong>format + a contract + receipts</strong> — not an orchestrator, not a canvas, not a SaaS. It <strong>wraps</strong> what you already have.</p>
+        </div>
+
+        <div className="ed-vs-card ed-vs-card-dual">
+          <div className="ed-vs-grid">
+            <div className="ed-vs-col">
+              <h3 className="ed-vs-h-sm">vs LangGraph / CrewAI / AutoGen.</h3>
+              <p>Those decide <em>how an agent thinks</em>. OpenSOP defines <em>what a process is allowed to do</em> — typed steps, an output contract, receipts — and <strong>wraps</strong> your agent or orchestrator. It doesn't replace it.</p>
+            </div>
+            <div className="ed-vs-col">
+              <h3 className="ed-vs-h-sm">vs n8n / Zapier.</h3>
+              <p>Those wire SaaS together in a canvas. OpenSOP is the <em>contract for the process itself</em>, versioned in your repo, run by your agents.</p>
+            </div>
+            <div className="ed-vs-col">
+              <h3 className="ed-vs-h-sm">vs a dashboard.</h3>
+              <p>Langfuse and similar tools observe calls in their own UI. With OpenSOP, the receipt lives in your repo — <code>opensop ps</code> and <code>opensop watch</code> read it in your terminal.</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="ed-three" style={{ marginTop: "2rem" }}>
+          <div className="ed-three-col">
+            <h3>"My agents already work."</h3>
+            <p>Great — <code>opensop onboard</code> one and <code>opensop bench</code> it. If it's already reliable, you lose ten minutes; if it isn't, you found out before your customer did.</p>
+          </div>
+          <div className="ed-three-col">
+            <h3>"curl-installed bash in my stack?"</h3>
+            <p>It's one file you can read before you run it (that's the point), checksum-verified on install and upgrade, no daemon, no account. See <a href="https://github.com/Chosen9115/opensop/blob/main/cli/README.md" target="_blank" rel="noopener noreferrer">install verification</a>.</p>
+          </div>
+          <div className="ed-three-col">
+            <h3>Standard or one repo?</h3>
+            <p>Pre-1.0, but the spec is open (<a href="https://github.com/Chosen9115/opensop/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">SPEC v0.7</a>, Apache-2.0) and a <code>.sop.json</code> is a plain file. Worst case: you keep the file and drop the tool.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* PROOF: 3-ARM BENCH */}
+      <section className="ed-section ed-section-sample" id="proof">
+        <div className="ed-sec-head">
+          <span className="ed-sec-num">04</span>
+          <h2 className="ed-sec-h">Proof: run it yourself.</h2>
+          <p className="ed-sec-sub">
+            <code>opensop bench</code> runs the same task three ways and scores it. Task: <em>extract the action items from a set of meeting notes.</em> Three arms, <strong>n=10 runs each, on Claude Haiku and Sonnet</strong>:
+          </p>
+        </div>
+
+        <div className="ed-three">
+          <div className="ed-three-col">
+            <strong>skill</strong>
+            <p>The naive prompt a person writes: "extract all action items… list what you found."</p>
+          </div>
+          <div className="ed-three-col">
+            <strong>json-only</strong>
+            <p>The same ask, but demanding JSON with the schema in the prompt. Isolates <em>format</em> from <em>scope</em>.</p>
+          </div>
+          <div className="ed-three-col">
+            <strong>openSOP</strong>
+            <p>The encoded process: JSON schema <strong>+ an explicit scope rule</strong> + field rules.</p>
+          </div>
         </div>
 
         <div className="ed-sample-wrap">
           <table className="ed-sample-table">
             <thead>
               <tr>
-                <th>Procedure</th>
-                <th>Wall time</th>
-                <th>Cost</th>
-                <th>Failure catch</th>
-                <th>Debug + replay</th>
-                <th>Δ</th>
+                <th>Model</th>
+                <th>Arm</th>
+                <th>Recall (found 3 real)</th>
+                <th>Valid JSON</th>
+                <th>Exact &amp; usable</th>
+                <th>Phantom items</th>
+                <th>Median time</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>
-                  <div className="ed-sample-proc">Morning briefing</div>
-                  <div className="ed-sample-sig">gather(N sources, deterministic) → bundle → llm-judge(single call) → publish</div>
-                </td>
-                <td><span className="ed-sample-from">3–10 min, spikes 15+</span><span className="ed-sample-arrow">→</span><span className="ed-sample-to">70–145 s consistent</span></td>
-                <td><span className="ed-sample-from">50–200K input tok</span><span className="ed-sample-arrow">→</span><span className="ed-sample-to">15–25K (pre-curated)</span></td>
-                <td><span className="ed-sample-from">high variance, claude picks fetches</span><span className="ed-sample-arrow">→</span><span className="ed-sample-to">identical bundle each run</span></td>
-                <td><span className="ed-sample-from">none</span><span className="ed-sample-arrow">→</span><span className="ed-sample-to">receipts per phase, replay</span></td>
-                <td><span className="ed-sample-mult">3–5× faster</span><span className="ed-sample-mult-sub">5–10× cheaper · deterministic</span></td>
+                <td>Haiku</td>
+                <td>skill</td>
+                <td>3/3</td>
+                <td>0/10</td>
+                <td>0/10</td>
+                <td>+4</td>
+                <td>2.69 s</td>
               </tr>
               <tr>
-                <td>
-                  <div className="ed-sample-proc">Document parse + verify</div>
-                  <div className="ed-sample-sig">classify → chunk → extract(parallel) → dedup → integrity-gate → approve(if escalated) → notify</div>
-                </td>
-                <td><span className="ed-sample-from">~10 min</span><span className="ed-sample-arrow">→</span><span className="ed-sample-to">~10 min (1×)</span></td>
-                <td><span className="ed-sample-from">~$2.88 / doc</span><span className="ed-sample-arrow">→</span><span className="ed-sample-to">~$2.88 (1×)</span></td>
-                <td><span className="ed-sample-from">3 of 14 prompt edits regressed silently</span><span className="ed-sample-arrow">→</span><span className="ed-sample-to">schema-gated, 0 silent</span></td>
-                <td><span className="ed-sample-from">log archaeology, hours</span><span className="ed-sample-arrow">→</span><span className="ed-sample-to">audit query, minutes</span></td>
-                <td><span className="ed-sample-mult">~5× fewer regressions</span><span className="ed-sample-mult-sub">~10× faster MTTR · 1× wall time</span></td>
+                <td>Haiku</td>
+                <td>json-only</td>
+                <td>3/3</td>
+                <td>10/10</td>
+                <td>0/10</td>
+                <td>+4</td>
+                <td>2.51 s</td>
               </tr>
               <tr>
-                <td>
-                  <div className="ed-sample-proc">Bug triage + fix loop</div>
-                  <div className="ed-sample-sig">ingest → classify-bugs → dispatch(per-bug) → regression-gate → deploy → retest → notify</div>
-                </td>
-                <td><span className="ed-sample-from">~6 h over 2 days</span><span className="ed-sample-arrow">→</span><span className="ed-sample-to">~3 h, gates fire on triggers</span></td>
-                <td><span className="ed-sample-from">retry storms after reverts</span><span className="ed-sample-arrow">→</span><span className="ed-sample-to">fail-fast, gates catch upstream</span></td>
-                <td><span className="ed-sample-from">3 of 14 PRs reverted</span><span className="ed-sample-arrow">→</span><span className="ed-sample-to">pre-deploy regression-gate</span></td>
-                <td><span className="ed-sample-from">re-justify from chat history</span><span className="ed-sample-arrow">→</span><span className="ed-sample-to">audit log per cycle, PR refs</span></td>
-                <td><span className="ed-sample-mult">2× faster cycle</span><span className="ed-sample-mult-sub">~3× fewer reverts · replay-capable</span></td>
+                <td><strong>Haiku</strong></td>
+                <td><strong>openSOP</strong></td>
+                <td><strong>3/3</strong></td>
+                <td><strong>10/10</strong></td>
+                <td><strong>10/10</strong></td>
+                <td><strong>+0</strong></td>
+                <td><strong>1.56 s</strong></td>
               </tr>
               <tr>
-                <td>
-                  <div className="ed-sample-proc">Auto-answer template</div>
-                  <div className="ed-sample-sig">embed → search → rank-gate → synthesize(citations bound to results) → human-confirm → persist</div>
-                </td>
-                <td><span className="ed-sample-from">~30 min / 78 questions</span><span className="ed-sample-arrow">→</span><span className="ed-sample-to">~20 min</span></td>
-                <td><span className="ed-sample-from">~$0.50 / template</span><span className="ed-sample-arrow">→</span><span className="ed-sample-to">~$0.30</span></td>
-                <td><span className="ed-sample-from">hallucinated citations, customer-visible</span><span className="ed-sample-arrow">→</span><span className="ed-sample-to">~0, citations gated to search results</span></td>
-                <td><span className="ed-sample-from">implicit trust</span><span className="ed-sample-arrow">→</span><span className="ed-sample-to">explicit receipt: "47 cited / 12 manual"</span></td>
-                <td><span className="ed-sample-mult">1.5× faster · 1.7× cheaper</span><span className="ed-sample-mult-sub">hallucinations gated out</span></td>
+                <td>Sonnet</td>
+                <td>skill</td>
+                <td>3/3</td>
+                <td>0/10</td>
+                <td>0/10</td>
+                <td>+5</td>
+                <td>5.49 s</td>
+              </tr>
+              <tr>
+                <td>Sonnet</td>
+                <td>json-only</td>
+                <td>3/3</td>
+                <td>10/10</td>
+                <td>0/10</td>
+                <td>+3</td>
+                <td>3.85 s</td>
+              </tr>
+              <tr>
+                <td><strong>Sonnet</strong></td>
+                <td><strong>openSOP</strong></td>
+                <td><strong>3/3</strong></td>
+                <td><strong>10/10</strong></td>
+                <td><strong>10/10</strong></td>
+                <td><strong>+0</strong></td>
+                <td><strong>2.68 s</strong></td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <p className="ed-sample-meta">Real runs from our team. Your output will differ — different procedures, different multipliers — but the shape stays: flat happy-path, big wins on failure modes, debugging, and replay.</p>
+        <div className="ed-why-scene" style={{ marginTop: "2rem" }}>
+          <div className="ed-why-col">
+            <h3>Read it honestly.</h3>
+            <p><strong>Recall is 3/3 in every arm.</strong> The model is <em>not</em> the problem — it always finds the three real action items. This isn't a strawman where the naive prompt "can't read."</p>
+            <p><strong>The failure is scope-creep.</strong> Every naive run inflates 3 real items into 6-8 by promoting informal commitments — a <em>different set every run</em>.</p>
+          </div>
+          <div className="ed-why-col">
+            <h3>The control that matters.</h3>
+            <p>The <strong>json-only arm</strong> is the point: asking for JSON gives 10/10 valid structure and <strong>still 0/10 exact</strong> — it keeps inventing 3-5 phantom items. <strong>Format alone doesn't buy reliability.</strong> Only the encoded scope rule does.</p>
+            <p>openSOP: 10/10 exact, zero phantoms, ~2x faster. Its schema-constrained output was <strong>byte-identical across all 10 runs</strong> in this benchmark — a measured result on this task, not a promise about every LLM step.</p>
+          </div>
+          <div className="ed-why-col">
+            <h3>One failing vs. one passing output.</h3>
+            <p style={{ fontSize: "0.75rem", opacity: 0.7, marginBottom: "0.3rem" }}>skill (naive) — prose, 6 items, different set next run:</p>
+            <pre className="ed-yaml-code" style={{ fontSize: "0.7rem", marginBottom: "0.75rem" }}>{`Action Items
+1. Bob -- Fix CSV export race condition before 2026-08-12.
+2. Carol -- Complete accessibility audit by 2026-08-15.
+3. Dave -- Write integration tests by 2026-08-14.
+4. Bob -- File planning ticket for data-grid sprint.
+5. Alice -- Follow up on batch-import escalations.
+6. Alice -- Raise staging reliability as P1.`}</pre>
+            <p style={{ fontSize: "0.75rem", opacity: 0.7, marginBottom: "0.3rem" }}>openSOP -- exactly the three, structured, identical every run:</p>
+            <pre className="ed-yaml-code" style={{ fontSize: "0.7rem" }} dangerouslySetInnerHTML={{ __html: highlightJson('{"action_items":[\n  {"owner":"Bob","task":"Fix CSV export race condition"},\n  {"owner":"Carol","task":"Complete accessibility audit"},\n  {"owner":"Dave","task":"Write integration tests"}]}') }} />
+          </div>
+        </div>
+
+        <p className="ed-sample-meta">n=10 is a demo sample, not a statistical claim — the point is the shape. Same model. Same notes. <strong>Reliability 0 to 10/10.</strong></p>
+        <p className="ed-sample-meta">Run it on your machine — <code>opensop bench</code> (add <code>ANTHROPIC_API_KEY</code> for a live run, or <code>--stub</code> offline). Full numbers + reproducible video in <a href="https://github.com/Chosen9115/opensop/tree/main/cli/bench" target="_blank" rel="noopener noreferrer">cli/bench/</a>.</p>
       </section>
 
-      <section className="ed-section ed-section-worker" id="case-study">
-        <div className="ed-sec-head">
-          <span className="ed-sec-num">03</span>
-          <h2 className="ed-sec-h">Eleven agents on schedule. One process file each.</h2>
-          <p className="ed-sec-sub">Internally, each of our 11 specialized agents is scheduled by an OpenSOP process file that lives in the repo like any other infrastructure.</p>
-        </div>
-        <div className="ed-three">
-          <div className="ed-three-col">
-            <h3>Routine work runs on time.</h3>
-            <p>PR review, dependency bumps, conflict resolution, Slack digests, AGENTS.md generation, CI re-runs, release notes. The work humans defer or forget runs on its own schedule.</p>
-          </div>
-          <div className="ed-three-col">
-            <h3>Narrow gates around every call.</h3>
-            <p>Each process defines typed inputs and outputs, gates that enforce size caps and critical-path exclusions, and approval steps that block side effects until conditions are met.</p>
-          </div>
-          <div className="ed-three-col">
-            <h3>Receipts before side effects.</h3>
-            <p>Every run writes an append-only receipt. Ground-truth git diff checks catch schema drift, scope creep, hallucinated files and unsafe changes before anything touches production.</p>
-          </div>
-        </div>
-        <div className="ed-loop-row">
-          {["Create", "Test", "Audit", "Iterate", "Improve", "Cement"].map((step, i, arr) => (
-            <React.Fragment key={step}>
-              <span className="ed-loop-pill">{step}</span>
-              {i < arr.length - 1 && <span className="ed-loop-sep">→</span>}
-            </React.Fragment>
-          ))}
-          <p className="ed-loop-note">Agents can write the process for you. A new <code>.sop.json</code> takes seconds with the right prompt. Auditability is the superpower; reliability is the moat.</p>
-        </div>
-      </section>
-
-      <section className="ed-section ed-section-wf" id="workflows">
+      {/* A PROCESS IS A FILE */}
+      <section className="ed-section ed-section-worker" id="workflows">
         <div className="ed-sec-head">
           <span className="ed-sec-num">05</span>
-          <h2 className="ed-sec-h">Running in production. Examples below.</h2>
-          <p className="ed-sec-sub">Pick a process. The JSON below is the file you declare, version, and run locally; the optional server uses a YAML serialization of the same model.</p>
+          <h2 className="ed-sec-h">A process is a file.</h2>
+          <p className="ed-sec-sub">One model, two serializations (SPEC v0.7). The <code>.sop.json</code> is the local format the CLI runs; <code>.sop.yaml</code> is what a server registers. The gate below is the mechanical guarantee that "the agent can't launder missing data."</p>
         </div>
 
-        <div className="ed-wf-pills">
+        <pre className="ed-api-block">{`opensop: "0.7"
+process:
+  name: morning-briefing
+  version: "1.0"
+  inputs:
+    - { name: date, type: string, format: date, required: true }
+  steps:
+    - id: fetch-calendar
+      type: automated
+      run: ./scripts/fetch-calendar.sh
+      outputs:
+        - { name: success, type: boolean }
+        - { name: events,  type: object  }
+
+    - id: synthesize
+      type: llm
+      model: claude-haiku-4-5
+      # The gate: if fetch returned success:false, the LLM is never asked.
+      condition: "steps.fetch-calendar.outputs.success == true"
+      expected_output_schema: { brief: string }
+      prompt: "Synthesize a 200-word brief from these sources..."
+      outputs:
+        - { name: brief, type: string }`}</pre>
+
+        <p className="ed-sample-meta" style={{ marginTop: "1rem" }}>If Calendar times out, the run stops at the gate. It does <strong>not</strong> hand the LLM a blank calendar and let it say <em>"your schedule looks clear this morning."</em> You get back exactly what was collected — with a receipt.</p>
+
+        <div className="ed-wf-pills" style={{ marginTop: "2rem" }}>
           {WORKFLOWS_2.map((w) => (
             <button key={w.id}
                     className={`ed-wf-pill ${wfId === w.id ? "is-on" : ""}`}
@@ -567,11 +708,12 @@ function EditorialPage({ tweaks, setTweak }) {
         </div>
       </section>
 
+      {/* AUDIT / LEDGER */}
       <section className="ed-section ed-section-ledger" id="audit">
         <div className="ed-sec-head">
           <span className="ed-sec-num">06</span>
           <h2 className="ed-sec-h">Audit, diff, replay.</h2>
-          <p className="ed-sec-sub">Every run records inputs, outputs, agent confidences, and the exact process version. Diff <em>v1</em> against <em>v3</em>. Replay a failed step against a new threshold. Ship the improvement.</p>
+          <p className="ed-sec-sub">Every run writes append-only receipts to your repo — not a third-party dashboard. <code>opensop ps</code> and <code>opensop watch</code> show status in your terminal. <code>opensop heal &lt;run_id&gt;</code> turns a failed step into an agent-actionable fix prompt. <code>opensop show &lt;run_id&gt;</code> shows the full receipt.</p>
         </div>
         <div className="ed-ledger">
           <div className="ed-ledger-head">
@@ -579,10 +721,10 @@ function EditorialPage({ tweaks, setTweak }) {
           </div>
           {[
             ["i_9f3a4c", "v1.4", "running",    "step.review",     "+02m 14s", "agent"],
-            ["i_8b21de", "v1.4", "completed",  "—",               "+04m 12s", "human"],
-            ["i_7c10aa", "v1.3", "completed",  "—",               "+05m 31s", "agent"],
+            ["i_8b21de", "v1.4", "completed",  "--",              "+04m 12s", "human"],
+            ["i_7c10aa", "v1.3", "completed",  "--",              "+05m 31s", "agent"],
             ["i_6a09c1", "v1.3", "escalated",  "step.compliance", "+03m 02s", "human"],
-            ["i_5d99a0", "v1.2", "completed",  "—",               "+06m 48s", "agent"],
+            ["i_5d99a0", "v1.2", "completed",  "--",              "+06m 48s", "agent"],
             ["i_4e8801", "v1.2", "failed",     "step.verify",     "+01m 09s", "system"]
           ].map((r) => (
             <div className="ed-ledger-row" key={r[0]}>
@@ -592,7 +734,7 @@ function EditorialPage({ tweaks, setTweak }) {
               <span className="ed-ledger-stp">{r[3]}</span>
               <span className="ed-ledger-dur">{r[4]}</span>
               <span className="ed-ledger-actor">{r[5]}</span>
-              <span className="ed-ledger-replay">↻ replay on v1.4</span>
+              <span className="ed-ledger-replay">&#8635; replay on v1.4</span>
             </div>
           ))}
         </div>
@@ -610,7 +752,7 @@ function EditorialPage({ tweaks, setTweak }) {
 
 success: 91.4%`}</pre>
           </div>
-          <div className="ed-diff-arrow">→</div>
+          <div className="ed-diff-arrow">&rarr;</div>
           <div className="ed-diff-pane ed-diff-new">
             <div className="ed-diff-h">v1.4 <span className="ed-diff-tag">CURRENT</span></div>
             <pre>{`steps:
@@ -627,97 +769,74 @@ success: ${wf.success}`}</pre>
         </div>
       </section>
 
+      {/* CLI IS THE PRODUCT */}
       <section className="ed-section ed-section-api" id="cli">
         <div className="ed-sec-head">
           <span className="ed-sec-num">07</span>
-          <h2 className="ed-sec-h">Local-first. One file. No account.</h2>
-          <p className="ed-sec-sub">Install the CLI with a single curl. <code>opensop run</code> executes any <code>.sop.json</code> locally — no server, no sign-up. Add <code>--server</code> to route runs through a hosted instance when you want shared state and audit logs.</p>
+          <h2 className="ed-sec-h">The CLI is the product.</h2>
+          <p className="ed-sec-sub"><code>cli/bin/opensop</code> is a single bash file — no build step, no package manager, no compiled artifact. The file <em>is</em> the binary. Local execution is the default; the server is opt-in.</p>
         </div>
 
-        <pre className="ed-api-block">{`# install — one curl, works without a server
-$ curl -fsSL https://raw.githubusercontent.com/Chosen9115/opensop/main/cli/bin/opensop -o opensop && chmod +x opensop
+        <pre className="ed-api-block">{`# install -- one file, deps: bash 4+ and jq
+curl -fsSL https://raw.githubusercontent.com/Chosen9115/opensop/main/cli/bin/opensop -o opensop && chmod +x opensop
 
-# run a process locally — no account, no server
-$ ./opensop run morning-briefing.sop.json
-[opensop] running morning-briefing v1.4 locally
-  step 01/05  fetch-slack       ✓  3 unread DMs
-  step 02/05  fetch-gmail       ✓  14 threads
-  step 03/05  fetch-calendar    ✗  unavailable at 07:51:34
-[opensop] halted at step 03 — receipt written to ./receipts/i_9f3a4c.json
+opensop onboard                        # scaffold a process, validate it, and bench it
+opensop run ./greet.sop.json --input name=Alice  # run locally -- no server, no account
+opensop bench                          # 3-arm reliability comparison (skill / json-only / openSOP)
+opensop ps                             # every process: open / scheduled / running . last status
+opensop watch                          # the same, live in your terminal (--remote for a server)
+opensop heal <run_id>                  # a failed step -> an agent-actionable fix prompt
+opensop show <run_id>                  # the receipts for a run
+opensop search "qualify a lead"        # find an existing process before writing a new one
+opensop upgrade                        # verified, atomic self-update`}</pre>
 
-# list processes in the current directory
-$ ./opensop list
-morning-briefing   schedule, digest       Daily briefing from Slack, Gmail, Calendar
-expense-approval   finance, approval      Submit an expense; LLM categorizes; manager approves
-lead-qualify       sales, crm             Qualify an inbound lead and score their fit
-
-# point at a server when you want shared state
-$ ./opensop --server https://your-opensop-server.example.com list`}</pre>
+        <p className="ed-sample-meta" style={{ marginTop: "1rem" }}>Every run writes append-only receipts under <code>$OPENSOP_LOCAL_HOME/runs/&lt;id&gt;/</code>. Full reference: <a href="https://github.com/Chosen9115/opensop/tree/main/cli" target="_blank" rel="noopener noreferrer">cli/README.md</a>. Agent-facing guide: <a href="https://github.com/Chosen9115/opensop/blob/main/docs/AGENTS.md" target="_blank" rel="noopener noreferrer">docs/AGENTS.md</a>.</p>
       </section>
 
+      {/* CLI VS SERVER */}
       <section className="ed-section ed-section-runtimes" id="runtimes">
         <div className="ed-sec-head">
           <span className="ed-sec-num">08</span>
           <h2 className="ed-sec-h">CLI is the default. Server is optional.</h2>
-          <p className="ed-sec-sub">The CLI runs processes locally. The reference server adds shared state, audit logs, and a REST API — but nothing forces you to run one. The same process model on both sides — <code>.sop.json</code> locally, <code>.sop.yaml</code> on the server; the spec is the contract.</p>
+          <p className="ed-sec-sub">The CLI runs processes locally. The reference server adds shared state, audit logs, and a REST API — but nothing forces you to run one. Same process model on both sides — <code>.sop.json</code> locally, <code>.sop.yaml</code> on the server; the spec is the contract.</p>
         </div>
         <div className="ed-sample-wrap">
           <table className="ed-sample-table">
             <thead>
               <tr>
                 <th></th>
-                <th>CLI — local execution</th>
+                <th>CLI -- local execution</th>
                 <th>Reference server (Rails)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><strong>What it is</strong></td>
-                <td>Bash script, single file. Executes <code>.sop.json</code> locally. Deps: curl + jq.</td>
+                <td>Single bash file. Executes <code>.sop.json</code> locally. Deps: bash 4+ and jq.</td>
                 <td>Rails app that implements the OpenSOP HTTP spec. State in PostgreSQL; admin UI included.</td>
               </tr>
               <tr>
                 <td><strong>Best for</strong></td>
                 <td>Local runs, CI pipelines, agent-driven execution without a server</td>
-                <td>Team-shared flows — DDQs, onboarding, expense approval, multi-week runs</td>
+                <td>Team-shared flows -- DDQs, onboarding, expense approval, multi-week runs</td>
               </tr>
               <tr>
                 <td><strong>State</strong></td>
-                <td>Receipt JSON written locally per run. No remote dependency.</td>
+                <td>Append-only receipt JSON written locally per run. No remote dependency.</td>
                 <td>PostgreSQL + audit log. Any agent can query <code>GET /sop/</code> for the process catalogue.</td>
               </tr>
               <tr>
                 <td><strong>Install</strong></td>
-                <td><code>curl -fsSL …/cli/bin/opensop -o opensop {'&&'} chmod +x opensop</code></td>
-                <td><a href="https://github.com/Chosen9115/opensop-rails" target="_blank" rel="noopener noreferrer">github.com/Chosen9115/opensop-rails</a> — self-host, bring your own Postgres</td>
+                <td><code>curl -fsSL .../cli/bin/opensop -o opensop {'&&'} chmod +x opensop</code></td>
+                <td><a href="https://github.com/Chosen9115/opensop-rails" target="_blank" rel="noopener noreferrer">github.com/Chosen9115/opensop-rails</a> -- self-host, bring your own Postgres</td>
               </tr>
               <tr>
                 <td><strong>Spec compliance</strong></td>
-                <td>Implements spec v0.6 locally</td>
-                <td>Reference implementation of spec v0.6. Others can implement the same spec.</td>
+                <td>Implements SPEC v0.7 locally</td>
+                <td>Reference implementation of SPEC v0.7. Others can implement the same spec.</td>
               </tr>
             </tbody>
           </table>
-        </div>
-      </section>
-
-      <section className="ed-section ed-section-vs">
-        <div className="ed-vs-card ed-vs-card-dual">
-          <div className="ed-vs-eb">What OpenSOP is not</div>
-          <div className="ed-vs-grid">
-            <div className="ed-vs-col">
-              <h3 className="ed-vs-h-sm">Not an agent framework.</h3>
-              <p>LangGraph, CrewAI, AutoGen decide <em>how</em> agents think. OpenSOP defines what their work is allowed to do — typed inputs, accepted outputs, gates, receipts.</p>
-            </div>
-            <div className="ed-vs-col">
-              <h3 className="ed-vs-h-sm">Not a connector canvas.</h3>
-              <p>n8n, Zapier, Make wire services together. OpenSOP is the process contract those services and agents execute — it can call connector tools, not replace them.</p>
-            </div>
-            <div className="ed-vs-col">
-              <h3 className="ed-vs-h-sm">Not a SaaS platform.</h3>
-              <p>The spec is open. The CLI runs locally. The reference server is one implementation — you can write your own. Nothing in OpenSOP requires an account, a cloud, or a vendor.</p>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -727,24 +846,25 @@ $ ./opensop --server https://your-opensop-server.example.com list`}</pre>
         </blockquote>
       </section>
 
+      {/* CLOSE CTA */}
       <section className="ed-cta">
-        <h2>A process is a file.<br />Start with the <span className="ed-italic">CLI</span>.</h2>
+        <h2>The CLI is the product.<br />Start with <span className="ed-italic">opensop onboard</span>.</h2>
         <div className="ed-cta-row">
-          <a className="ed-btn ed-btn-dark" href="https://github.com/Chosen9115/opensop" target="_blank" rel="noopener noreferrer">★ Standard + CLI on GitHub</a>
-          <a className="ed-btn ed-btn-ghost" href="https://github.com/Chosen9115/opensop-rails" target="_blank" rel="noopener noreferrer">Reference server →</a>
+          <a className="ed-btn ed-btn-dark" href="https://github.com/Chosen9115/opensop" target="_blank" rel="noopener noreferrer">&#9733; Standard + CLI on GitHub</a>
+          <a className="ed-btn ed-btn-ghost" href="https://github.com/Chosen9115/opensop-rails" target="_blank" rel="noopener noreferrer">Reference server &rarr;</a>
         </div>
-        <div className="ed-cta-meta">Apache 2.0 &middot; local-first &middot; spec v0.6 &middot; CLI v0.8.0</div>
+        <div className="ed-cta-meta">Apache 2.0 &middot; local-first &middot; SPEC v0.7 &middot; pre-1.0</div>
       </section>
 
       <footer className="ed-foot">
         <div className="ed-foot-l">
           <div className="ed-logo"><svg width="20" height="20" viewBox="0 0 22 22"><circle cx="11" cy="11" r="10" fill="none" stroke="currentColor" strokeWidth="1.4"/><path d="M5 11h12 M5 7h8 M5 15h6" stroke="currentColor" strokeWidth="1.4"/></svg> <span>OpenSOP</span></div>
-          <p>Process as Infrastructure for agentic processes — open standard, local-first CLI.<br />Apache 2.0 · 2026.</p>
+          <p>Process as Infrastructure for agentic processes -- open standard, local-first CLI.<br />Apache 2.0 &middot; 2026.</p>
         </div>
         <div className="ed-foot-cols">
-          <div><h6>Standard</h6><a href="https://github.com/Chosen9115/opensop/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">Spec v0.6</a><a href="https://github.com/Chosen9115/opensop/blob/main/ROADMAP.md" target="_blank" rel="noopener noreferrer">Roadmap</a><a href="https://github.com/Chosen9115/opensop" target="_blank" rel="noopener noreferrer">Changelog</a></div>
-          <div><h6>Developers</h6><a href="https://github.com/Chosen9115/opensop" target="_blank" rel="noopener noreferrer">CLI + spec</a><a href="https://github.com/Chosen9115/opensop-rails" target="_blank" rel="noopener noreferrer">Reference server</a><a href="https://github.com/Chosen9115/opensop/tree/main/docs" target="_blank" rel="noopener noreferrer">Docs</a><a href="https://github.com/Chosen9115/opensop/blob/main/docs/API.md" target="_blank" rel="noopener noreferrer">API reference</a><a href="https://github.com/Chosen9115/opensop/tree/main/processes/examples" target="_blank" rel="noopener noreferrer">Examples</a></div>
-          <div><h6>Community</h6><a href="https://github.com/Chosen9115/opensop" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://github.com/Chosen9115/opensop/discussions" target="_blank" rel="noopener noreferrer">Discussions</a><a href="#case-study">Case study</a><a href="https://github.com/Chosen9115/opensop/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contributing</a></div>
+          <div><h6>Standard</h6><a href="https://github.com/Chosen9115/opensop/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">Spec v0.7</a><a href="https://github.com/Chosen9115/opensop/blob/main/ROADMAP.md" target="_blank" rel="noopener noreferrer">Roadmap</a><a href="https://github.com/Chosen9115/opensop" target="_blank" rel="noopener noreferrer">Changelog</a></div>
+          <div><h6>Developers</h6><a href="https://github.com/Chosen9115/opensop" target="_blank" rel="noopener noreferrer">CLI + spec</a><a href="https://github.com/Chosen9115/opensop-rails" target="_blank" rel="noopener noreferrer">Reference server</a><a href="https://github.com/Chosen9115/opensop/tree/main/docs" target="_blank" rel="noopener noreferrer">Docs</a></div>
+          <div><h6>Community</h6><a href="https://github.com/Chosen9115/opensop" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://github.com/Chosen9115/opensop/discussions" target="_blank" rel="noopener noreferrer">Discussions</a><a href="https://github.com/Chosen9115/opensop/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contributing</a></div>
         </div>
       </footer>
     </div>
