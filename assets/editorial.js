@@ -243,14 +243,17 @@ function ProcessRibbon({
     })));
   }));
 }
-const HERO_INSTALL_PROMPT = `# Install the OpenSOP CLI (local-first, no account required)
-curl -fsSL https://raw.githubusercontent.com/Chosen9115/opensop/main/cli/bin/opensop -o opensop && chmod +x opensop
-./opensop run morning-briefing.sop.json`;
+const HERO_INSTALL_CMD = `# Install (bash 4+ and jq required; read the file before you run it)
+curl -fsSL https://raw.githubusercontent.com/Chosen9115/opensop/main/cli/bin/opensop \\
+  -o opensop && chmod +x opensop
+
+# Turn a process you already run into an OpenSOP process
+./opensop onboard`;
 function HeroPaste() {
   const [copied, setCopied] = useState2(false);
   const onCopy = () => {
     if (!navigator.clipboard) return;
-    navigator.clipboard.writeText(HERO_INSTALL_PROMPT).then(() => {
+    navigator.clipboard.writeText(HERO_INSTALL_CMD).then(() => {
       setCopied(true);
       setTimeout(() => setCopied(false), 1600);
     });
@@ -261,24 +264,28 @@ function HeroPaste() {
     className: "ed-paste-eb"
   }, /*#__PURE__*/React.createElement("span", {
     className: "ed-paste-arrow"
-  }, "\u25B7"), " Install the CLI locally \u2014 no server, no account", /*#__PURE__*/React.createElement("span", {
+  }, "\u25B7"), " Install the CLI -- one file, no server, no account", /*#__PURE__*/React.createElement("span", {
     className: "ed-paste-hint"
-  }, "\u2014 one curl, then opensop run")), /*#__PURE__*/React.createElement("div", {
+  }, "-- then opensop onboard")), /*#__PURE__*/React.createElement("div", {
     className: "ed-paste-body"
   }, /*#__PURE__*/React.createElement("pre", {
     className: "ed-paste-code"
-  }, HERO_INSTALL_PROMPT), /*#__PURE__*/React.createElement("button", {
+  }, HERO_INSTALL_CMD), /*#__PURE__*/React.createElement("button", {
     className: `ed-paste-copy ${copied ? "is-copied" : ""}`,
     onClick: onCopy,
-    "aria-label": "Copy install prompt"
+    "aria-label": "Copy install command"
   }, copied ? "Copied" : "Copy")));
 }
-const HERO_DISCOVER_PROMPT = `Help me uncover the procedures my team repeats that would benefit from a deterministic gate around LLM calls. For each, sketch what it would look like as an OpenSOP process file — steps, gates, receipts. End with a comparison table per procedure: time, cost, reliability, token spend — today vs with OpenSOP, multiplier called out. Spec: https://github.com/Chosen9115/opensop/blob/main/SPEC.md`;
+const HERO_BENCH_CMD = `opensop bench
+# Runs the same task three ways and scores each arm.
+# Task: extract action items from meeting notes.
+# n=10 runs, 3 arms: skill / json-only / openSOP
+# Add ANTHROPIC_API_KEY for a live run, or use --stub offline.`;
 function HeroCli() {
   const [copied, setCopied] = useState2(false);
   const onCopy = () => {
     if (!navigator.clipboard) return;
-    navigator.clipboard.writeText(HERO_DISCOVER_PROMPT).then(() => {
+    navigator.clipboard.writeText("opensop bench").then(() => {
       setCopied(true);
       setTimeout(() => setCopied(false), 1600);
     });
@@ -289,16 +296,16 @@ function HeroCli() {
     className: "ed-paste-eb"
   }, /*#__PURE__*/React.createElement("span", {
     className: "ed-paste-arrow"
-  }, "\u25B7"), " See where your team already has repeatable processes", /*#__PURE__*/React.createElement("span", {
+  }, "\u25B7"), " Run the 3-arm reliability benchmark yourself", /*#__PURE__*/React.createElement("span", {
     className: "ed-paste-hint"
-  }, "\u2014 same agent, same chat")), /*#__PURE__*/React.createElement("div", {
+  }, "-- opensop bench, ~minutes, your machine")), /*#__PURE__*/React.createElement("div", {
     className: "ed-paste-body"
   }, /*#__PURE__*/React.createElement("pre", {
     className: "ed-paste-code"
-  }, HERO_DISCOVER_PROMPT), /*#__PURE__*/React.createElement("button", {
+  }, HERO_BENCH_CMD), /*#__PURE__*/React.createElement("button", {
     className: `ed-paste-copy ${copied ? "is-copied" : ""}`,
     onClick: onCopy,
-    "aria-label": "Copy discovery prompt"
+    "aria-label": "Copy bench command"
   }, copied ? "Copied" : "Copy")));
 }
 function EditorialPage({
@@ -345,16 +352,18 @@ function EditorialPage({
   }, "OpenSOP"))), /*#__PURE__*/React.createElement("nav", {
     className: "ed-nav-c"
   }, /*#__PURE__*/React.createElement("a", {
-    href: "#why"
-  }, "Why"), /*#__PURE__*/React.createElement("a", {
+    href: "#problems"
+  }, "Problems"), /*#__PURE__*/React.createElement("a", {
+    href: "#for-you"
+  }, "Who it's for"), /*#__PURE__*/React.createElement("a", {
+    href: "#why-not"
+  }, "Why not X"), /*#__PURE__*/React.createElement("a", {
+    href: "#proof"
+  }, "Proof"), /*#__PURE__*/React.createElement("a", {
     href: "https://github.com/Chosen9115/opensop/blob/main/SPEC.md",
     target: "_blank",
     rel: "noopener noreferrer"
-  }, "Spec v0.6"), /*#__PURE__*/React.createElement("a", {
-    href: "#workflows"
-  }, "Workflows"), /*#__PURE__*/React.createElement("a", {
-    href: "#audit"
-  }, "Audit"), /*#__PURE__*/React.createElement("a", {
+  }, "Spec v0.7"), /*#__PURE__*/React.createElement("a", {
     href: "https://github.com/Chosen9115/opensop/tree/main/docs",
     target: "_blank",
     rel: "noopener noreferrer"
@@ -387,13 +396,15 @@ function EditorialPage({
     className: "ed-eb-sep"
   }, "/"), /*#__PURE__*/React.createElement("span", null, "Process as Infrastructure for agentic processes"), /*#__PURE__*/React.createElement("span", {
     className: "ed-eb-sep"
-  }, "/"), /*#__PURE__*/React.createElement("span", null, "CLI v0.8.0 \xB7 spec v0.6")), /*#__PURE__*/React.createElement("h1", {
+  }, "/"), /*#__PURE__*/React.createElement("span", null, "SPEC v0.7 \xB7 Apache 2.0")), /*#__PURE__*/React.createElement("h1", {
     className: "ed-hero-h"
-  }, "A process is a ", /*#__PURE__*/React.createElement("span", {
+  }, "The model is nondeterministic.", /*#__PURE__*/React.createElement("br", null), "Your process ", /*#__PURE__*/React.createElement("span", {
     className: "ed-italic"
-  }, "file"), ".", /*#__PURE__*/React.createElement("br", null), "Declare it, version it, run it locally."), /*#__PURE__*/React.createElement("p", {
+  }, "shouldn't be"), "."), /*#__PURE__*/React.createElement("p", {
     className: "ed-hero-sub"
-  }, "Like Terraform for cloud resources \u2014 but for agentic processes. Write a ", /*#__PURE__*/React.createElement("code", null, ".sop.json"), ", run it with the local CLI, get an auditable receipt. The server is optional and pluggable."), /*#__PURE__*/React.createElement("div", {
+  }, "OpenSOP packages an agent's process as a ", /*#__PURE__*/React.createElement("strong", null, "file in your repo"), " \u2014 same steps, same output contract, a receipt for every run. Version it, fork it, run it anywhere. One bash file, no server, no account."), /*#__PURE__*/React.createElement("p", {
+    className: "ed-hero-sub"
+  }, /*#__PURE__*/React.createElement("strong", null, "Docker did this for environments; OpenSOP does it for procedures."), " Docker pins the bits \u2014 OpenSOP pins the ", /*#__PURE__*/React.createElement("strong", null, "steps, the output schema, and the audit trail"), ". And when a step can't meet its contract, the run ", /*#__PURE__*/React.createElement("strong", null, "stops and says so"), " instead of improvising."), /*#__PURE__*/React.createElement("div", {
     className: "ed-hero-row"
   }, /*#__PURE__*/React.createElement("a", {
     className: "ed-btn ed-btn-dark",
@@ -405,11 +416,11 @@ function EditorialPage({
     href: "https://github.com/Chosen9115/opensop/blob/main/SPEC.md",
     target: "_blank",
     rel: "noopener noreferrer"
-  }, "Read spec v0.6 \u2192"), /*#__PURE__*/React.createElement("span", {
+  }, "Read spec v0.7 \u2192"), /*#__PURE__*/React.createElement("span", {
     className: "ed-hero-meta"
   }, /*#__PURE__*/React.createElement("span", {
     className: "ed-pulse"
-  }), " CLI v0.8.0 \xB7 Apache 2.0 \xB7 local-first")), /*#__PURE__*/React.createElement(HeroPaste, null), /*#__PURE__*/React.createElement(HeroCli, null), /*#__PURE__*/React.createElement("div", {
+  }), " Apache 2.0 \xB7 local-first \xB7 pre-1.0")), /*#__PURE__*/React.createElement(HeroPaste, null), /*#__PURE__*/React.createElement(HeroCli, null), /*#__PURE__*/React.createElement("div", {
     className: "ed-hero-figure"
   }, /*#__PURE__*/React.createElement("div", {
     className: "ed-hero-fig-tabs"
@@ -455,200 +466,170 @@ function EditorialPage({
   })))), heroId === "graph" && /*#__PURE__*/React.createElement(ProcessRibbon, {
     workflow: wf
   })))), /*#__PURE__*/React.createElement("section", {
-    className: "ed-quote"
-  }, /*#__PURE__*/React.createElement("blockquote", null, "\u201CTerraform is to cloud resources what OpenSOP is to agentic processes.\u201D")), /*#__PURE__*/React.createElement("section", {
     className: "ed-section ed-section-why",
-    id: "why"
+    id: "problems"
   }, /*#__PURE__*/React.createElement("div", {
     className: "ed-sec-head"
   }, /*#__PURE__*/React.createElement("span", {
     className: "ed-sec-num"
-  }, "01b"), /*#__PURE__*/React.createElement("h2", {
+  }, "01"), /*#__PURE__*/React.createElement("h2", {
     className: "ed-sec-h"
-  }, "Why we built this."), /*#__PURE__*/React.createElement("p", {
+  }, "Three things are biting you."), /*#__PURE__*/React.createElement("p", {
     className: "ed-sec-sub"
-  }, "We got tired of agents claiming they did things when they hadn't, and noticed most of what we'd asked them to do was deterministic in the first place. OpenSOP defines the deterministic parts as a process file \u2014 auditable, reliable, cheaper than tokens \u2014 and reserves agents for what genuinely needs intelligence.")), /*#__PURE__*/React.createElement("div", {
+  }, "You're building on agents. These problems don't go away by upgrading the model.")), /*#__PURE__*/React.createElement("div", {
     className: "ed-why-scene"
   }, /*#__PURE__*/React.createElement("div", {
     className: "ed-why-col"
-  }, /*#__PURE__*/React.createElement("h3", null, "Without a process file."), /*#__PURE__*/React.createElement("p", null, "The Calendar API times out at 07:51:34. The agent doesn't say that. It says ", /*#__PURE__*/React.createElement("em", null, "\"your schedule looks clear this morning \u2014 no urgent meetings flagged.\""), " You start your day assuming you're free. You had two meetings. You missed them. No exception thrown, no log entry \u2014 just absence of data laundered into a clean sentence.")), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("h3", null, "Reliability."), /*#__PURE__*/React.createElement("p", null, "The demo worked. The 400th run gave a different answer, a different shape, or a confident lie. You can't put your name on output that changes every run."), /*#__PURE__*/React.createElement("p", null, /*#__PURE__*/React.createElement("strong", null, "OpenSOP's answer:"), " A process declares its steps; each declares what it requires and returns; outputs validate against a schema. When a step can't meet its contract, the runtime ", /*#__PURE__*/React.createElement("strong", null, "stops"), " \u2014 it never asks the LLM to launder the gap. Prove the gain yourself: ", /*#__PURE__*/React.createElement("code", null, "opensop bench"), ".")), /*#__PURE__*/React.createElement("div", {
     className: "ed-why-col"
-  }, /*#__PURE__*/React.createElement("h3", null, "With OpenSOP."), /*#__PURE__*/React.createElement("p", null, "That briefing is a process. Five steps, each a deterministic CLI fetch with a required ", /*#__PURE__*/React.createElement("code", null, "success: true"), " output. Calendar fails at step three; the process halts. You get back exactly what was collected \u2014 ", /*#__PURE__*/React.createElement("em", null, "\"Slack (3 unread DMs), Gmail (14 threads), Calendar unavailable at 07:51:34, Notion + Circleback skipped, synthesis not run\""), " \u2014 with a receipt. Honest, partial, useful.")))), /*#__PURE__*/React.createElement("section", {
-    className: "ed-section ed-section-sample",
-    id: "sample"
+  }, /*#__PURE__*/React.createElement("h3", null, "Portability."), /*#__PURE__*/React.createElement("p", null, "The \"skill\" is trapped in a prompt and a specific setup. Move it and you rebuild everything. It isn't a file you can ship."), /*#__PURE__*/React.createElement("p", null, /*#__PURE__*/React.createElement("strong", null, "OpenSOP's answer:"), " It's a ", /*#__PURE__*/React.createElement("strong", null, "plain file in your repo."), " Nothing to export, nothing to migrate \u2014 ", /*#__PURE__*/React.createElement("strong", null, "git is the versioning."), " Fork it, ship it in a commit. Runs on the local CLI with no account; the server is optional.")), /*#__PURE__*/React.createElement("div", {
+    className: "ed-why-col"
+  }, /*#__PURE__*/React.createElement("h3", null, "Auditability."), /*#__PURE__*/React.createElement("p", null, "An agent did something wrong in production and there's no trace of which step. No receipts, no way to prove what happened."), /*#__PURE__*/React.createElement("p", null, /*#__PURE__*/React.createElement("strong", null, "OpenSOP's answer:"), " Every run writes ", /*#__PURE__*/React.createElement("strong", null, "append-only receipts"), " (", /*#__PURE__*/React.createElement("code", null, "manifest.json"), " / ", /*#__PURE__*/React.createElement("code", null, "audit.jsonl"), " / ", /*#__PURE__*/React.createElement("code", null, "context.json"), ") to your repo \u2014 not another dashboard. ", /*#__PURE__*/React.createElement("code", null, "opensop ps"), " and ", /*#__PURE__*/React.createElement("code", null, "opensop watch"), " show what's running, scheduled, and last-status, in your terminal."))), /*#__PURE__*/React.createElement("p", {
+    className: "ed-sample-meta",
+    style: {
+      marginTop: "1.5rem"
+    }
+  }, "OpenSOP fixes the ", /*#__PURE__*/React.createElement("em", null, "procedure"), ", the ", /*#__PURE__*/React.createElement("em", null, "output contract"), ", and the ", /*#__PURE__*/React.createElement("em", null, "audit trail"), " \u2014 not the laws of nondeterminism. An LLM step still calls a model; what changes is that its output must conform, the step stops if it can't, and every run leaves a receipt.")), /*#__PURE__*/React.createElement("section", {
+    className: "ed-section ed-section-worker",
+    id: "for-you"
   }, /*#__PURE__*/React.createElement("div", {
     className: "ed-sec-head"
   }, /*#__PURE__*/React.createElement("span", {
     className: "ed-sec-num"
   }, "02"), /*#__PURE__*/React.createElement("h2", {
     className: "ed-sec-h"
-  }, "What our agent surfaced."), /*#__PURE__*/React.createElement("p", {
+  }, "Who it's for."), /*#__PURE__*/React.createElement("p", {
     className: "ed-sec-sub"
-  }, "We ran the prompt above on our own codebase. Where today and OpenSOP read the same, Claude is the bottleneck \u2014 not the process definition. The wins concentrate in failure modes, debugging, and replay.")), /*#__PURE__*/React.createElement("div", {
-    className: "ed-sample-wrap"
-  }, /*#__PURE__*/React.createElement("table", {
-    className: "ed-sample-table"
-  }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("th", null, "Procedure"), /*#__PURE__*/React.createElement("th", null, "Wall time"), /*#__PURE__*/React.createElement("th", null, "Cost"), /*#__PURE__*/React.createElement("th", null, "Failure catch"), /*#__PURE__*/React.createElement("th", null, "Debug + replay"), /*#__PURE__*/React.createElement("th", null, "\u0394"))), /*#__PURE__*/React.createElement("tbody", null, /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("div", {
-    className: "ed-sample-proc"
-  }, "Morning briefing"), /*#__PURE__*/React.createElement("div", {
-    className: "ed-sample-sig"
-  }, "gather(N sources, deterministic) \u2192 bundle \u2192 llm-judge(single call) \u2192 publish")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-from"
-  }, "3\u201310 min, spikes 15+"), /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-arrow"
-  }, "\u2192"), /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-to"
-  }, "70\u2013145 s consistent")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-from"
-  }, "50\u2013200K input tok"), /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-arrow"
-  }, "\u2192"), /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-to"
-  }, "15\u201325K (pre-curated)")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-from"
-  }, "high variance, claude picks fetches"), /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-arrow"
-  }, "\u2192"), /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-to"
-  }, "identical bundle each run")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-from"
-  }, "none"), /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-arrow"
-  }, "\u2192"), /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-to"
-  }, "receipts per phase, replay")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-mult"
-  }, "3\u20135\xD7 faster"), /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-mult-sub"
-  }, "5\u201310\xD7 cheaper \xB7 deterministic"))), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("div", {
-    className: "ed-sample-proc"
-  }, "Document parse + verify"), /*#__PURE__*/React.createElement("div", {
-    className: "ed-sample-sig"
-  }, "classify \u2192 chunk \u2192 extract(parallel) \u2192 dedup \u2192 integrity-gate \u2192 approve(if escalated) \u2192 notify")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-from"
-  }, "~10 min"), /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-arrow"
-  }, "\u2192"), /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-to"
-  }, "~10 min (1\xD7)")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-from"
-  }, "~$2.88 / doc"), /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-arrow"
-  }, "\u2192"), /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-to"
-  }, "~$2.88 (1\xD7)")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-from"
-  }, "3 of 14 prompt edits regressed silently"), /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-arrow"
-  }, "\u2192"), /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-to"
-  }, "schema-gated, 0 silent")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-from"
-  }, "log archaeology, hours"), /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-arrow"
-  }, "\u2192"), /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-to"
-  }, "audit query, minutes")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-mult"
-  }, "~5\xD7 fewer regressions"), /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-mult-sub"
-  }, "~10\xD7 faster MTTR \xB7 1\xD7 wall time"))), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("div", {
-    className: "ed-sample-proc"
-  }, "Bug triage + fix loop"), /*#__PURE__*/React.createElement("div", {
-    className: "ed-sample-sig"
-  }, "ingest \u2192 classify-bugs \u2192 dispatch(per-bug) \u2192 regression-gate \u2192 deploy \u2192 retest \u2192 notify")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-from"
-  }, "~6 h over 2 days"), /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-arrow"
-  }, "\u2192"), /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-to"
-  }, "~3 h, gates fire on triggers")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-from"
-  }, "retry storms after reverts"), /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-arrow"
-  }, "\u2192"), /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-to"
-  }, "fail-fast, gates catch upstream")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-from"
-  }, "3 of 14 PRs reverted"), /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-arrow"
-  }, "\u2192"), /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-to"
-  }, "pre-deploy regression-gate")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-from"
-  }, "re-justify from chat history"), /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-arrow"
-  }, "\u2192"), /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-to"
-  }, "audit log per cycle, PR refs")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-mult"
-  }, "2\xD7 faster cycle"), /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-mult-sub"
-  }, "~3\xD7 fewer reverts \xB7 replay-capable"))), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("div", {
-    className: "ed-sample-proc"
-  }, "Auto-answer template"), /*#__PURE__*/React.createElement("div", {
-    className: "ed-sample-sig"
-  }, "embed \u2192 search \u2192 rank-gate \u2192 synthesize(citations bound to results) \u2192 human-confirm \u2192 persist")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-from"
-  }, "~30 min / 78 questions"), /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-arrow"
-  }, "\u2192"), /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-to"
-  }, "~20 min")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-from"
-  }, "~$0.50 / template"), /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-arrow"
-  }, "\u2192"), /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-to"
-  }, "~$0.30")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-from"
-  }, "hallucinated citations, customer-visible"), /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-arrow"
-  }, "\u2192"), /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-to"
-  }, "~0, citations gated to search results")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-from"
-  }, "implicit trust"), /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-arrow"
-  }, "\u2192"), /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-to"
-  }, "explicit receipt: \"47 cited / 12 manual\"")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-mult"
-  }, "1.5\xD7 faster \xB7 1.7\xD7 cheaper"), /*#__PURE__*/React.createElement("span", {
-    className: "ed-sample-mult-sub"
-  }, "hallucinations gated out")))))), /*#__PURE__*/React.createElement("p", {
-    className: "ed-sample-meta"
-  }, "Real runs from our team. Your output will differ \u2014 different procedures, different multipliers \u2014 but the shape stays: flat happy-path, big wins on failure modes, debugging, and replay.")), /*#__PURE__*/React.createElement("section", {
-    className: "ed-section ed-section-worker",
-    id: "case-study"
+  }, "Three scenarios where the problems above become expensive.")), /*#__PURE__*/React.createElement("div", {
+    className: "ed-three"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "ed-three-col"
+  }, /*#__PURE__*/React.createElement("h3", null, "You sell agents."), /*#__PURE__*/React.createElement("p", null, "Your customers don't churn because your agent is dumb \u2014 they churn because it's ", /*#__PURE__*/React.createElement("em", null, "unreliable"), ": it worked in the demo and drifted in production, and one day an ops lead pasted the wrong output into a shared channel."), /*#__PURE__*/React.createElement("p", null, "Ship processes that are reproducible and auditable, and that ", /*#__PURE__*/React.createElement("strong", null, "stop instead of lying"), " when a step can't meet its contract."), /*#__PURE__*/React.createElement("p", null, /*#__PURE__*/React.createElement("strong", null, "Prove reliability before you ship: ", /*#__PURE__*/React.createElement("code", null, "opensop bench"), "."))), /*#__PURE__*/React.createElement("div", {
+    className: "ed-three-col"
+  }, /*#__PURE__*/React.createElement("h3", null, "You run an AI-transformation practice."), /*#__PURE__*/React.createElement("p", null, "You take a client's messy skill and make it real. ", /*#__PURE__*/React.createElement("code", null, "opensop onboard"), " it, ", /*#__PURE__*/React.createElement("code", null, "opensop bench"), " it, and hand the client a ", /*#__PURE__*/React.createElement("strong", null, "before/after reliability report"), " you can invoice against."), /*#__PURE__*/React.createElement("p", null, "What you leave behind is a ", /*#__PURE__*/React.createElement("strong", null, "file the client owns"), " \u2014 a process in their repo that survives your handoff \u2014 not a prompt that rots after you're gone.")), /*#__PURE__*/React.createElement("div", {
+    className: "ed-three-col"
+  }, /*#__PURE__*/React.createElement("h3", null, "You're a CTO or AI director already running agents."), /*#__PURE__*/React.createElement("p", null, "It's 2am, an agent misfired in prod, and there's no trace of which step. OpenSOP ", /*#__PURE__*/React.createElement("strong", null, "wraps what you already run"), " \u2014 it's a format + contract, not another orchestrator or dashboard to migrate to."), /*#__PURE__*/React.createElement("p", null, "Receipts land in your repo. ", /*#__PURE__*/React.createElement("code", null, "opensop onboard"), " an existing skill and bench it in ~10 minutes. One auditable file, checksum-verified install, no daemon.")))), /*#__PURE__*/React.createElement("section", {
+    className: "ed-section ed-section-vs",
+    id: "why-not"
   }, /*#__PURE__*/React.createElement("div", {
     className: "ed-sec-head"
   }, /*#__PURE__*/React.createElement("span", {
     className: "ed-sec-num"
   }, "03"), /*#__PURE__*/React.createElement("h2", {
     className: "ed-sec-h"
-  }, "Eleven agents on schedule. One process file each."), /*#__PURE__*/React.createElement("p", {
+  }, "Why not X / how it fits."), /*#__PURE__*/React.createElement("p", {
     className: "ed-sec-sub"
-  }, "Internally, each of our 11 specialized agents is scheduled by an OpenSOP process file that lives in the repo like any other infrastructure.")), /*#__PURE__*/React.createElement("div", {
+  }, "OpenSOP is a ", /*#__PURE__*/React.createElement("strong", null, "format + a contract + receipts"), " \u2014 not an orchestrator, not a canvas, not a SaaS. It ", /*#__PURE__*/React.createElement("strong", null, "wraps"), " what you already have.")), /*#__PURE__*/React.createElement("div", {
+    className: "ed-vs-card ed-vs-card-dual"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "ed-vs-grid"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "ed-vs-col"
+  }, /*#__PURE__*/React.createElement("h3", {
+    className: "ed-vs-h-sm"
+  }, "vs LangGraph / CrewAI / AutoGen."), /*#__PURE__*/React.createElement("p", null, "Those decide ", /*#__PURE__*/React.createElement("em", null, "how an agent thinks"), ". OpenSOP defines ", /*#__PURE__*/React.createElement("em", null, "what a process is allowed to do"), " \u2014 typed steps, an output contract, receipts \u2014 and ", /*#__PURE__*/React.createElement("strong", null, "wraps"), " your agent or orchestrator. It doesn't replace it.")), /*#__PURE__*/React.createElement("div", {
+    className: "ed-vs-col"
+  }, /*#__PURE__*/React.createElement("h3", {
+    className: "ed-vs-h-sm"
+  }, "vs n8n / Zapier."), /*#__PURE__*/React.createElement("p", null, "Those wire SaaS together in a canvas. OpenSOP is the ", /*#__PURE__*/React.createElement("em", null, "contract for the process itself"), ", versioned in your repo, run by your agents.")), /*#__PURE__*/React.createElement("div", {
+    className: "ed-vs-col"
+  }, /*#__PURE__*/React.createElement("h3", {
+    className: "ed-vs-h-sm"
+  }, "vs a dashboard."), /*#__PURE__*/React.createElement("p", null, "Langfuse and similar tools observe calls in their own UI. With OpenSOP, the receipt lives in your repo \u2014 ", /*#__PURE__*/React.createElement("code", null, "opensop ps"), " and ", /*#__PURE__*/React.createElement("code", null, "opensop watch"), " read it in your terminal.")))), /*#__PURE__*/React.createElement("div", {
+    className: "ed-three",
+    style: {
+      marginTop: "2rem"
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "ed-three-col"
+  }, /*#__PURE__*/React.createElement("h3", null, "\"My agents already work.\""), /*#__PURE__*/React.createElement("p", null, "Great \u2014 ", /*#__PURE__*/React.createElement("code", null, "opensop onboard"), " one and ", /*#__PURE__*/React.createElement("code", null, "opensop bench"), " it. If it's already reliable, you lose ten minutes; if it isn't, you found out before your customer did.")), /*#__PURE__*/React.createElement("div", {
+    className: "ed-three-col"
+  }, /*#__PURE__*/React.createElement("h3", null, "\"curl-installed bash in my stack?\""), /*#__PURE__*/React.createElement("p", null, "It's one file you can read before you run it (that's the point), checksum-verified on install and upgrade, no daemon, no account. See ", /*#__PURE__*/React.createElement("a", {
+    href: "https://github.com/Chosen9115/opensop/blob/main/cli/README.md",
+    target: "_blank",
+    rel: "noopener noreferrer"
+  }, "install verification"), ".")), /*#__PURE__*/React.createElement("div", {
+    className: "ed-three-col"
+  }, /*#__PURE__*/React.createElement("h3", null, "Standard or one repo?"), /*#__PURE__*/React.createElement("p", null, "Pre-1.0, but the spec is open (", /*#__PURE__*/React.createElement("a", {
+    href: "https://github.com/Chosen9115/opensop/blob/main/SPEC.md",
+    target: "_blank",
+    rel: "noopener noreferrer"
+  }, "SPEC v0.7"), ", Apache-2.0) and a ", /*#__PURE__*/React.createElement("code", null, ".sop.json"), " is a plain file. Worst case: you keep the file and drop the tool.")))), /*#__PURE__*/React.createElement("section", {
+    className: "ed-section ed-section-sample",
+    id: "proof"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "ed-sec-head"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "ed-sec-num"
+  }, "04"), /*#__PURE__*/React.createElement("h2", {
+    className: "ed-sec-h"
+  }, "Proof: run it yourself."), /*#__PURE__*/React.createElement("p", {
+    className: "ed-sec-sub"
+  }, /*#__PURE__*/React.createElement("code", null, "opensop bench"), " runs the same task three ways and scores it. Task: ", /*#__PURE__*/React.createElement("em", null, "extract the action items from a set of meeting notes."), " Three arms, ", /*#__PURE__*/React.createElement("strong", null, "n=10 runs each, on Claude Haiku and Sonnet"), ":")), /*#__PURE__*/React.createElement("div", {
     className: "ed-three"
   }, /*#__PURE__*/React.createElement("div", {
     className: "ed-three-col"
-  }, /*#__PURE__*/React.createElement("h3", null, "Routine work runs on time."), /*#__PURE__*/React.createElement("p", null, "PR review, dependency bumps, conflict resolution, Slack digests, AGENTS.md generation, CI re-runs, release notes. The work humans defer or forget runs on its own schedule.")), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("strong", null, "skill"), /*#__PURE__*/React.createElement("p", null, "The naive prompt a person writes: \"extract all action items\u2026 list what you found.\"")), /*#__PURE__*/React.createElement("div", {
     className: "ed-three-col"
-  }, /*#__PURE__*/React.createElement("h3", null, "Narrow gates around every call."), /*#__PURE__*/React.createElement("p", null, "Each process defines typed inputs and outputs, gates that enforce size caps and critical-path exclusions, and approval steps that block side effects until conditions are met.")), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("strong", null, "json-only"), /*#__PURE__*/React.createElement("p", null, "The same ask, but demanding JSON with the schema in the prompt. Isolates ", /*#__PURE__*/React.createElement("em", null, "format"), " from ", /*#__PURE__*/React.createElement("em", null, "scope"), ".")), /*#__PURE__*/React.createElement("div", {
     className: "ed-three-col"
-  }, /*#__PURE__*/React.createElement("h3", null, "Receipts before side effects."), /*#__PURE__*/React.createElement("p", null, "Every run writes an append-only receipt. Ground-truth git diff checks catch schema drift, scope creep, hallucinated files and unsafe changes before anything touches production."))), /*#__PURE__*/React.createElement("div", {
-    className: "ed-loop-row"
-  }, ["Create", "Test", "Audit", "Iterate", "Improve", "Cement"].map((step, i, arr) => /*#__PURE__*/React.createElement(React.Fragment, {
-    key: step
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "ed-loop-pill"
-  }, step), i < arr.length - 1 && /*#__PURE__*/React.createElement("span", {
-    className: "ed-loop-sep"
-  }, "\u2192"))), /*#__PURE__*/React.createElement("p", {
-    className: "ed-loop-note"
-  }, "Agents can write the process for you. A new ", /*#__PURE__*/React.createElement("code", null, ".sop.json"), " takes seconds with the right prompt. Auditability is the superpower; reliability is the moat."))), /*#__PURE__*/React.createElement("section", {
-    className: "ed-section ed-section-wf",
+  }, /*#__PURE__*/React.createElement("strong", null, "openSOP"), /*#__PURE__*/React.createElement("p", null, "The encoded process: JSON schema ", /*#__PURE__*/React.createElement("strong", null, "+ an explicit scope rule"), " + field rules."))), /*#__PURE__*/React.createElement("div", {
+    className: "ed-sample-wrap"
+  }, /*#__PURE__*/React.createElement("table", {
+    className: "ed-sample-table"
+  }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("th", null, "Model"), /*#__PURE__*/React.createElement("th", null, "Arm"), /*#__PURE__*/React.createElement("th", null, "Recall (found 3 real)"), /*#__PURE__*/React.createElement("th", null, "Valid JSON"), /*#__PURE__*/React.createElement("th", null, "Exact & usable"), /*#__PURE__*/React.createElement("th", null, "Phantom items"), /*#__PURE__*/React.createElement("th", null, "Median time"))), /*#__PURE__*/React.createElement("tbody", null, /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, "Haiku"), /*#__PURE__*/React.createElement("td", null, "skill"), /*#__PURE__*/React.createElement("td", null, "3/3"), /*#__PURE__*/React.createElement("td", null, "0/10"), /*#__PURE__*/React.createElement("td", null, "0/10"), /*#__PURE__*/React.createElement("td", null, "+4"), /*#__PURE__*/React.createElement("td", null, "2.69 s")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, "Haiku"), /*#__PURE__*/React.createElement("td", null, "json-only"), /*#__PURE__*/React.createElement("td", null, "3/3"), /*#__PURE__*/React.createElement("td", null, "10/10"), /*#__PURE__*/React.createElement("td", null, "0/10"), /*#__PURE__*/React.createElement("td", null, "+4"), /*#__PURE__*/React.createElement("td", null, "2.51 s")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "Haiku")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "openSOP")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "3/3")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "10/10")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "10/10")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "+0")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "1.56 s"))), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, "Sonnet"), /*#__PURE__*/React.createElement("td", null, "skill"), /*#__PURE__*/React.createElement("td", null, "3/3"), /*#__PURE__*/React.createElement("td", null, "0/10"), /*#__PURE__*/React.createElement("td", null, "0/10"), /*#__PURE__*/React.createElement("td", null, "+5"), /*#__PURE__*/React.createElement("td", null, "5.49 s")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, "Sonnet"), /*#__PURE__*/React.createElement("td", null, "json-only"), /*#__PURE__*/React.createElement("td", null, "3/3"), /*#__PURE__*/React.createElement("td", null, "10/10"), /*#__PURE__*/React.createElement("td", null, "0/10"), /*#__PURE__*/React.createElement("td", null, "+3"), /*#__PURE__*/React.createElement("td", null, "3.85 s")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "Sonnet")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "openSOP")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "3/3")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "10/10")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "10/10")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "+0")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "2.68 s")))))), /*#__PURE__*/React.createElement("div", {
+    className: "ed-why-scene",
+    style: {
+      marginTop: "2rem"
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "ed-why-col"
+  }, /*#__PURE__*/React.createElement("h3", null, "Read it honestly."), /*#__PURE__*/React.createElement("p", null, /*#__PURE__*/React.createElement("strong", null, "Recall is 3/3 in every arm."), " The model is ", /*#__PURE__*/React.createElement("em", null, "not"), " the problem \u2014 it always finds the three real action items. This isn't a strawman where the naive prompt \"can't read.\""), /*#__PURE__*/React.createElement("p", null, /*#__PURE__*/React.createElement("strong", null, "The failure is scope-creep."), " Every naive run inflates 3 real items into 6-8 by promoting informal commitments \u2014 a ", /*#__PURE__*/React.createElement("em", null, "different set every run"), ".")), /*#__PURE__*/React.createElement("div", {
+    className: "ed-why-col"
+  }, /*#__PURE__*/React.createElement("h3", null, "The control that matters."), /*#__PURE__*/React.createElement("p", null, "The ", /*#__PURE__*/React.createElement("strong", null, "json-only arm"), " is the point: asking for JSON gives 10/10 valid structure and ", /*#__PURE__*/React.createElement("strong", null, "still 0/10 exact"), " \u2014 it keeps inventing 3-5 phantom items. ", /*#__PURE__*/React.createElement("strong", null, "Format alone doesn't buy reliability."), " Only the encoded scope rule does."), /*#__PURE__*/React.createElement("p", null, "openSOP: 10/10 exact, zero phantoms, ~2x faster. Its schema-constrained output was ", /*#__PURE__*/React.createElement("strong", null, "byte-identical across all 10 runs"), " in this benchmark \u2014 a measured result on this task, not a promise about every LLM step.")), /*#__PURE__*/React.createElement("div", {
+    className: "ed-why-col"
+  }, /*#__PURE__*/React.createElement("h3", null, "One failing vs. one passing output."), /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontSize: "0.75rem",
+      opacity: 0.7,
+      marginBottom: "0.3rem"
+    }
+  }, "skill (naive) \u2014 prose, 6 items, different set next run:"), /*#__PURE__*/React.createElement("pre", {
+    className: "ed-yaml-code",
+    style: {
+      fontSize: "0.7rem",
+      marginBottom: "0.75rem"
+    }
+  }, `Action Items
+1. Bob -- Fix CSV export race condition before 2026-08-12.
+2. Carol -- Complete accessibility audit by 2026-08-15.
+3. Dave -- Write integration tests by 2026-08-14.
+4. Bob -- File planning ticket for data-grid sprint.
+5. Alice -- Follow up on batch-import escalations.
+6. Alice -- Raise staging reliability as P1.`), /*#__PURE__*/React.createElement("p", {
+    style: {
+      fontSize: "0.75rem",
+      opacity: 0.7,
+      marginBottom: "0.3rem"
+    }
+  }, "openSOP -- exactly the three, structured, identical every run:"), /*#__PURE__*/React.createElement("pre", {
+    className: "ed-yaml-code",
+    style: {
+      fontSize: "0.7rem"
+    },
+    dangerouslySetInnerHTML: {
+      __html: highlightJson('{"action_items":[\n  {"owner":"Bob","task":"Fix CSV export race condition"},\n  {"owner":"Carol","task":"Complete accessibility audit"},\n  {"owner":"Dave","task":"Write integration tests"}]}')
+    }
+  }))), /*#__PURE__*/React.createElement("p", {
+    className: "ed-sample-meta"
+  }, "n=10 is a demo sample, not a statistical claim \u2014 the point is the shape. Same model. Same notes. ", /*#__PURE__*/React.createElement("strong", null, "Reliability 0 to 10/10.")), /*#__PURE__*/React.createElement("p", {
+    className: "ed-sample-meta"
+  }, "Run it on your machine \u2014 ", /*#__PURE__*/React.createElement("code", null, "opensop bench"), " (add ", /*#__PURE__*/React.createElement("code", null, "ANTHROPIC_API_KEY"), " for a live run, or ", /*#__PURE__*/React.createElement("code", null, "--stub"), " offline). Full numbers + reproducible video in ", /*#__PURE__*/React.createElement("a", {
+    href: "https://github.com/Chosen9115/opensop/tree/main/cli/bench",
+    target: "_blank",
+    rel: "noopener noreferrer"
+  }, "cli/bench/"), ".")), /*#__PURE__*/React.createElement("section", {
+    className: "ed-section ed-section-worker",
     id: "workflows"
   }, /*#__PURE__*/React.createElement("div", {
     className: "ed-sec-head"
@@ -656,10 +637,42 @@ function EditorialPage({
     className: "ed-sec-num"
   }, "05"), /*#__PURE__*/React.createElement("h2", {
     className: "ed-sec-h"
-  }, "Running in production. Examples below."), /*#__PURE__*/React.createElement("p", {
+  }, "A process is a file."), /*#__PURE__*/React.createElement("p", {
     className: "ed-sec-sub"
-  }, "Pick a process. The JSON below is the file you declare, version, and run locally; the optional server uses a YAML serialization of the same model.")), /*#__PURE__*/React.createElement("div", {
-    className: "ed-wf-pills"
+  }, "One model, two serializations (SPEC v0.7). The ", /*#__PURE__*/React.createElement("code", null, ".sop.json"), " is the local format the CLI runs; ", /*#__PURE__*/React.createElement("code", null, ".sop.yaml"), " is what a server registers. The gate below is the mechanical guarantee that \"the agent can't launder missing data.\"")), /*#__PURE__*/React.createElement("pre", {
+    className: "ed-api-block"
+  }, `opensop: "0.7"
+process:
+  name: morning-briefing
+  version: "1.0"
+  inputs:
+    - { name: date, type: string, format: date, required: true }
+  steps:
+    - id: fetch-calendar
+      type: automated
+      run: ./scripts/fetch-calendar.sh
+      outputs:
+        - { name: success, type: boolean }
+        - { name: events,  type: object  }
+
+    - id: synthesize
+      type: llm
+      model: claude-haiku-4-5
+      # The gate: if fetch returned success:false, the LLM is never asked.
+      condition: "steps.fetch-calendar.outputs.success == true"
+      expected_output_schema: { brief: string }
+      prompt: "Synthesize a 200-word brief from these sources..."
+      outputs:
+        - { name: brief, type: string }`), /*#__PURE__*/React.createElement("p", {
+    className: "ed-sample-meta",
+    style: {
+      marginTop: "1rem"
+    }
+  }, "If Calendar times out, the run stops at the gate. It does ", /*#__PURE__*/React.createElement("strong", null, "not"), " hand the LLM a blank calendar and let it say ", /*#__PURE__*/React.createElement("em", null, "\"your schedule looks clear this morning.\""), " You get back exactly what was collected \u2014 with a receipt."), /*#__PURE__*/React.createElement("div", {
+    className: "ed-wf-pills",
+    style: {
+      marginTop: "2rem"
+    }
   }, WORKFLOWS_2.map(w => /*#__PURE__*/React.createElement("button", {
     key: w.id,
     className: `ed-wf-pill ${wfId === w.id ? "is-on" : ""}`,
@@ -715,11 +728,11 @@ function EditorialPage({
     className: "ed-sec-h"
   }, "Audit, diff, replay."), /*#__PURE__*/React.createElement("p", {
     className: "ed-sec-sub"
-  }, "Every run records inputs, outputs, agent confidences, and the exact process version. Diff ", /*#__PURE__*/React.createElement("em", null, "v1"), " against ", /*#__PURE__*/React.createElement("em", null, "v3"), ". Replay a failed step against a new threshold. Ship the improvement.")), /*#__PURE__*/React.createElement("div", {
+  }, "Every run writes append-only receipts to your repo \u2014 not a third-party dashboard. ", /*#__PURE__*/React.createElement("code", null, "opensop ps"), " and ", /*#__PURE__*/React.createElement("code", null, "opensop watch"), " show status in your terminal. ", /*#__PURE__*/React.createElement("code", null, "opensop heal <run_id>"), " turns a failed step into an agent-actionable fix prompt. ", /*#__PURE__*/React.createElement("code", null, "opensop show <run_id>"), " shows the full receipt.")), /*#__PURE__*/React.createElement("div", {
     className: "ed-ledger"
   }, /*#__PURE__*/React.createElement("div", {
     className: "ed-ledger-head"
-  }, /*#__PURE__*/React.createElement("span", null, "instance_id"), /*#__PURE__*/React.createElement("span", null, "v"), /*#__PURE__*/React.createElement("span", null, "status"), /*#__PURE__*/React.createElement("span", null, "at_step"), /*#__PURE__*/React.createElement("span", null, "duration"), /*#__PURE__*/React.createElement("span", null, "actor"), /*#__PURE__*/React.createElement("span", null)), [["i_9f3a4c", "v1.4", "running", "step.review", "+02m 14s", "agent"], ["i_8b21de", "v1.4", "completed", "—", "+04m 12s", "human"], ["i_7c10aa", "v1.3", "completed", "—", "+05m 31s", "agent"], ["i_6a09c1", "v1.3", "escalated", "step.compliance", "+03m 02s", "human"], ["i_5d99a0", "v1.2", "completed", "—", "+06m 48s", "agent"], ["i_4e8801", "v1.2", "failed", "step.verify", "+01m 09s", "system"]].map(r => /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("span", null, "instance_id"), /*#__PURE__*/React.createElement("span", null, "v"), /*#__PURE__*/React.createElement("span", null, "status"), /*#__PURE__*/React.createElement("span", null, "at_step"), /*#__PURE__*/React.createElement("span", null, "duration"), /*#__PURE__*/React.createElement("span", null, "actor"), /*#__PURE__*/React.createElement("span", null)), [["i_9f3a4c", "v1.4", "running", "step.review", "+02m 14s", "agent"], ["i_8b21de", "v1.4", "completed", "--", "+04m 12s", "human"], ["i_7c10aa", "v1.3", "completed", "--", "+05m 31s", "agent"], ["i_6a09c1", "v1.3", "escalated", "step.compliance", "+03m 02s", "human"], ["i_5d99a0", "v1.2", "completed", "--", "+06m 48s", "agent"], ["i_4e8801", "v1.2", "failed", "step.verify", "+01m 09s", "system"]].map(r => /*#__PURE__*/React.createElement("div", {
     className: "ed-ledger-row",
     key: r[0]
   }, /*#__PURE__*/React.createElement("span", {
@@ -776,29 +789,35 @@ success: ${wf.success}`)))), /*#__PURE__*/React.createElement("section", {
     className: "ed-sec-num"
   }, "07"), /*#__PURE__*/React.createElement("h2", {
     className: "ed-sec-h"
-  }, "Local-first. One file. No account."), /*#__PURE__*/React.createElement("p", {
+  }, "The CLI is the product."), /*#__PURE__*/React.createElement("p", {
     className: "ed-sec-sub"
-  }, "Install the CLI with a single curl. ", /*#__PURE__*/React.createElement("code", null, "opensop run"), " executes any ", /*#__PURE__*/React.createElement("code", null, ".sop.json"), " locally \u2014 no server, no sign-up. Add ", /*#__PURE__*/React.createElement("code", null, "--server"), " to route runs through a hosted instance when you want shared state and audit logs.")), /*#__PURE__*/React.createElement("pre", {
+  }, /*#__PURE__*/React.createElement("code", null, "cli/bin/opensop"), " is a single bash file \u2014 no build step, no package manager, no compiled artifact. The file ", /*#__PURE__*/React.createElement("em", null, "is"), " the binary. Local execution is the default; the server is opt-in.")), /*#__PURE__*/React.createElement("pre", {
     className: "ed-api-block"
-  }, `# install — one curl, works without a server
-$ curl -fsSL https://raw.githubusercontent.com/Chosen9115/opensop/main/cli/bin/opensop -o opensop && chmod +x opensop
+  }, `# install -- one file, deps: bash 4+ and jq
+curl -fsSL https://raw.githubusercontent.com/Chosen9115/opensop/main/cli/bin/opensop -o opensop && chmod +x opensop
 
-# run a process locally — no account, no server
-$ ./opensop run morning-briefing.sop.json
-[opensop] running morning-briefing v1.4 locally
-  step 01/05  fetch-slack       ✓  3 unread DMs
-  step 02/05  fetch-gmail       ✓  14 threads
-  step 03/05  fetch-calendar    ✗  unavailable at 07:51:34
-[opensop] halted at step 03 — receipt written to ./receipts/i_9f3a4c.json
-
-# list processes in the current directory
-$ ./opensop list
-morning-briefing   schedule, digest       Daily briefing from Slack, Gmail, Calendar
-expense-approval   finance, approval      Submit an expense; LLM categorizes; manager approves
-lead-qualify       sales, crm             Qualify an inbound lead and score their fit
-
-# point at a server when you want shared state
-$ ./opensop --server https://your-opensop-server.example.com list`)), /*#__PURE__*/React.createElement("section", {
+opensop onboard                        # scaffold a process, validate it, and bench it
+opensop run ./greet.sop.json --input name=Alice  # run locally -- no server, no account
+opensop bench                          # 3-arm reliability comparison (skill / json-only / openSOP)
+opensop ps                             # every process: open / scheduled / running . last status
+opensop watch                          # the same, live in your terminal (--remote for a server)
+opensop heal <run_id>                  # a failed step -> an agent-actionable fix prompt
+opensop show <run_id>                  # the receipts for a run
+opensop search "qualify a lead"        # find an existing process before writing a new one
+opensop upgrade                        # verified, atomic self-update`), /*#__PURE__*/React.createElement("p", {
+    className: "ed-sample-meta",
+    style: {
+      marginTop: "1rem"
+    }
+  }, "Every run writes append-only receipts under ", /*#__PURE__*/React.createElement("code", null, "$OPENSOP_LOCAL_HOME/runs/<id>/"), ". Full reference: ", /*#__PURE__*/React.createElement("a", {
+    href: "https://github.com/Chosen9115/opensop/tree/main/cli",
+    target: "_blank",
+    rel: "noopener noreferrer"
+  }, "cli/README.md"), ". Agent-facing guide: ", /*#__PURE__*/React.createElement("a", {
+    href: "https://github.com/Chosen9115/opensop/blob/main/docs/AGENTS.md",
+    target: "_blank",
+    rel: "noopener noreferrer"
+  }, "docs/AGENTS.md"), ".")), /*#__PURE__*/React.createElement("section", {
     className: "ed-section ed-section-runtimes",
     id: "runtimes"
   }, /*#__PURE__*/React.createElement("div", {
@@ -809,41 +828,21 @@ $ ./opensop --server https://your-opensop-server.example.com list`)), /*#__PURE_
     className: "ed-sec-h"
   }, "CLI is the default. Server is optional."), /*#__PURE__*/React.createElement("p", {
     className: "ed-sec-sub"
-  }, "The CLI runs processes locally. The reference server adds shared state, audit logs, and a REST API \u2014 but nothing forces you to run one. The same process model on both sides \u2014 ", /*#__PURE__*/React.createElement("code", null, ".sop.json"), " locally, ", /*#__PURE__*/React.createElement("code", null, ".sop.yaml"), " on the server; the spec is the contract.")), /*#__PURE__*/React.createElement("div", {
+  }, "The CLI runs processes locally. The reference server adds shared state, audit logs, and a REST API \u2014 but nothing forces you to run one. Same process model on both sides \u2014 ", /*#__PURE__*/React.createElement("code", null, ".sop.json"), " locally, ", /*#__PURE__*/React.createElement("code", null, ".sop.yaml"), " on the server; the spec is the contract.")), /*#__PURE__*/React.createElement("div", {
     className: "ed-sample-wrap"
   }, /*#__PURE__*/React.createElement("table", {
     className: "ed-sample-table"
-  }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("th", null), /*#__PURE__*/React.createElement("th", null, "CLI \u2014 local execution"), /*#__PURE__*/React.createElement("th", null, "Reference server (Rails)"))), /*#__PURE__*/React.createElement("tbody", null, /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "What it is")), /*#__PURE__*/React.createElement("td", null, "Bash script, single file. Executes ", /*#__PURE__*/React.createElement("code", null, ".sop.json"), " locally. Deps: curl + jq."), /*#__PURE__*/React.createElement("td", null, "Rails app that implements the OpenSOP HTTP spec. State in PostgreSQL; admin UI included.")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "Best for")), /*#__PURE__*/React.createElement("td", null, "Local runs, CI pipelines, agent-driven execution without a server"), /*#__PURE__*/React.createElement("td", null, "Team-shared flows \u2014 DDQs, onboarding, expense approval, multi-week runs")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "State")), /*#__PURE__*/React.createElement("td", null, "Receipt JSON written locally per run. No remote dependency."), /*#__PURE__*/React.createElement("td", null, "PostgreSQL + audit log. Any agent can query ", /*#__PURE__*/React.createElement("code", null, "GET /sop/"), " for the process catalogue.")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "Install")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("code", null, "curl -fsSL \u2026/cli/bin/opensop -o opensop ", '&&', " chmod +x opensop")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("a", {
+  }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("th", null), /*#__PURE__*/React.createElement("th", null, "CLI -- local execution"), /*#__PURE__*/React.createElement("th", null, "Reference server (Rails)"))), /*#__PURE__*/React.createElement("tbody", null, /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "What it is")), /*#__PURE__*/React.createElement("td", null, "Single bash file. Executes ", /*#__PURE__*/React.createElement("code", null, ".sop.json"), " locally. Deps: bash 4+ and jq."), /*#__PURE__*/React.createElement("td", null, "Rails app that implements the OpenSOP HTTP spec. State in PostgreSQL; admin UI included.")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "Best for")), /*#__PURE__*/React.createElement("td", null, "Local runs, CI pipelines, agent-driven execution without a server"), /*#__PURE__*/React.createElement("td", null, "Team-shared flows -- DDQs, onboarding, expense approval, multi-week runs")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "State")), /*#__PURE__*/React.createElement("td", null, "Append-only receipt JSON written locally per run. No remote dependency."), /*#__PURE__*/React.createElement("td", null, "PostgreSQL + audit log. Any agent can query ", /*#__PURE__*/React.createElement("code", null, "GET /sop/"), " for the process catalogue.")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "Install")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("code", null, "curl -fsSL .../cli/bin/opensop -o opensop ", '&&', " chmod +x opensop")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("a", {
     href: "https://github.com/Chosen9115/opensop-rails",
     target: "_blank",
     rel: "noopener noreferrer"
-  }, "github.com/Chosen9115/opensop-rails"), " \u2014 self-host, bring your own Postgres")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "Spec compliance")), /*#__PURE__*/React.createElement("td", null, "Implements spec v0.6 locally"), /*#__PURE__*/React.createElement("td", null, "Reference implementation of spec v0.6. Others can implement the same spec.")))))), /*#__PURE__*/React.createElement("section", {
-    className: "ed-section ed-section-vs"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "ed-vs-card ed-vs-card-dual"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "ed-vs-eb"
-  }, "What OpenSOP is not"), /*#__PURE__*/React.createElement("div", {
-    className: "ed-vs-grid"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "ed-vs-col"
-  }, /*#__PURE__*/React.createElement("h3", {
-    className: "ed-vs-h-sm"
-  }, "Not an agent framework."), /*#__PURE__*/React.createElement("p", null, "LangGraph, CrewAI, AutoGen decide ", /*#__PURE__*/React.createElement("em", null, "how"), " agents think. OpenSOP defines what their work is allowed to do \u2014 typed inputs, accepted outputs, gates, receipts.")), /*#__PURE__*/React.createElement("div", {
-    className: "ed-vs-col"
-  }, /*#__PURE__*/React.createElement("h3", {
-    className: "ed-vs-h-sm"
-  }, "Not a connector canvas."), /*#__PURE__*/React.createElement("p", null, "n8n, Zapier, Make wire services together. OpenSOP is the process contract those services and agents execute \u2014 it can call connector tools, not replace them.")), /*#__PURE__*/React.createElement("div", {
-    className: "ed-vs-col"
-  }, /*#__PURE__*/React.createElement("h3", {
-    className: "ed-vs-h-sm"
-  }, "Not a SaaS platform."), /*#__PURE__*/React.createElement("p", null, "The spec is open. The CLI runs locally. The reference server is one implementation \u2014 you can write your own. Nothing in OpenSOP requires an account, a cloud, or a vendor."))))), /*#__PURE__*/React.createElement("section", {
+  }, "github.com/Chosen9115/opensop-rails"), " -- self-host, bring your own Postgres")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "Spec compliance")), /*#__PURE__*/React.createElement("td", null, "Implements SPEC v0.7 locally"), /*#__PURE__*/React.createElement("td", null, "Reference implementation of SPEC v0.7. Others can implement the same spec.")))))), /*#__PURE__*/React.createElement("section", {
     className: "ed-quote"
   }, /*#__PURE__*/React.createElement("blockquote", null, "\u201CWhat you wrote is what runs. What ran is what\u2019s in the receipt.\u201D")), /*#__PURE__*/React.createElement("section", {
     className: "ed-cta"
-  }, /*#__PURE__*/React.createElement("h2", null, "A process is a file.", /*#__PURE__*/React.createElement("br", null), "Start with the ", /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("h2", null, "The CLI is the product.", /*#__PURE__*/React.createElement("br", null), "Start with ", /*#__PURE__*/React.createElement("span", {
     className: "ed-italic"
-  }, "CLI"), "."), /*#__PURE__*/React.createElement("div", {
+  }, "opensop onboard"), "."), /*#__PURE__*/React.createElement("div", {
     className: "ed-cta-row"
   }, /*#__PURE__*/React.createElement("a", {
     className: "ed-btn ed-btn-dark",
@@ -857,7 +856,7 @@ $ ./opensop --server https://your-opensop-server.example.com list`)), /*#__PURE_
     rel: "noopener noreferrer"
   }, "Reference server \u2192")), /*#__PURE__*/React.createElement("div", {
     className: "ed-cta-meta"
-  }, "Apache 2.0 \xB7 local-first \xB7 spec v0.6 \xB7 CLI v0.8.0")), /*#__PURE__*/React.createElement("footer", {
+  }, "Apache 2.0 \xB7 local-first \xB7 SPEC v0.7 \xB7 pre-1.0")), /*#__PURE__*/React.createElement("footer", {
     className: "ed-foot"
   }, /*#__PURE__*/React.createElement("div", {
     className: "ed-foot-l"
@@ -878,13 +877,13 @@ $ ./opensop --server https://your-opensop-server.example.com list`)), /*#__PURE_
     d: "M5 11h12 M5 7h8 M5 15h6",
     stroke: "currentColor",
     strokeWidth: "1.4"
-  })), " ", /*#__PURE__*/React.createElement("span", null, "OpenSOP")), /*#__PURE__*/React.createElement("p", null, "Process as Infrastructure for agentic processes \u2014 open standard, local-first CLI.", /*#__PURE__*/React.createElement("br", null), "Apache 2.0 \xB7 2026.")), /*#__PURE__*/React.createElement("div", {
+  })), " ", /*#__PURE__*/React.createElement("span", null, "OpenSOP")), /*#__PURE__*/React.createElement("p", null, "Process as Infrastructure for agentic processes -- open standard, local-first CLI.", /*#__PURE__*/React.createElement("br", null), "Apache 2.0 \xB7 2026.")), /*#__PURE__*/React.createElement("div", {
     className: "ed-foot-cols"
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h6", null, "Standard"), /*#__PURE__*/React.createElement("a", {
     href: "https://github.com/Chosen9115/opensop/blob/main/SPEC.md",
     target: "_blank",
     rel: "noopener noreferrer"
-  }, "Spec v0.6"), /*#__PURE__*/React.createElement("a", {
+  }, "Spec v0.7"), /*#__PURE__*/React.createElement("a", {
     href: "https://github.com/Chosen9115/opensop/blob/main/ROADMAP.md",
     target: "_blank",
     rel: "noopener noreferrer"
@@ -904,15 +903,7 @@ $ ./opensop --server https://your-opensop-server.example.com list`)), /*#__PURE_
     href: "https://github.com/Chosen9115/opensop/tree/main/docs",
     target: "_blank",
     rel: "noopener noreferrer"
-  }, "Docs"), /*#__PURE__*/React.createElement("a", {
-    href: "https://github.com/Chosen9115/opensop/blob/main/docs/API.md",
-    target: "_blank",
-    rel: "noopener noreferrer"
-  }, "API reference"), /*#__PURE__*/React.createElement("a", {
-    href: "https://github.com/Chosen9115/opensop/tree/main/processes/examples",
-    target: "_blank",
-    rel: "noopener noreferrer"
-  }, "Examples")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h6", null, "Community"), /*#__PURE__*/React.createElement("a", {
+  }, "Docs")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h6", null, "Community"), /*#__PURE__*/React.createElement("a", {
     href: "https://github.com/Chosen9115/opensop",
     target: "_blank",
     rel: "noopener noreferrer"
@@ -921,8 +912,6 @@ $ ./opensop --server https://your-opensop-server.example.com list`)), /*#__PURE_
     target: "_blank",
     rel: "noopener noreferrer"
   }, "Discussions"), /*#__PURE__*/React.createElement("a", {
-    href: "#case-study"
-  }, "Case study"), /*#__PURE__*/React.createElement("a", {
     href: "https://github.com/Chosen9115/opensop/blob/main/CONTRIBUTING.md",
     target: "_blank",
     rel: "noopener noreferrer"
