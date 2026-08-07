@@ -520,26 +520,20 @@ function EditorialPage({
   }, "Why not X / how it fits."), /*#__PURE__*/React.createElement("p", {
     className: "ed-sec-sub"
   }, "OpenSOP is a ", /*#__PURE__*/React.createElement("strong", null, "format + a contract + receipts"), " \u2014 not an orchestrator, not a canvas, not a SaaS. It ", /*#__PURE__*/React.createElement("strong", null, "wraps"), " what you already have.")), /*#__PURE__*/React.createElement("div", {
-    className: "ed-vs-card ed-vs-card-dual"
+    className: "ed-three"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "ed-vs-grid"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "ed-vs-col"
-  }, /*#__PURE__*/React.createElement("h3", {
-    className: "ed-vs-h-sm"
-  }, "vs LangGraph / CrewAI / AutoGen."), /*#__PURE__*/React.createElement("p", null, "Those decide ", /*#__PURE__*/React.createElement("em", null, "how an agent thinks"), ". OpenSOP defines ", /*#__PURE__*/React.createElement("em", null, "what a process is allowed to do"), " \u2014 typed steps, an output contract, receipts \u2014 and ", /*#__PURE__*/React.createElement("strong", null, "wraps"), " your agent or orchestrator. It doesn't replace it.")), /*#__PURE__*/React.createElement("div", {
-    className: "ed-vs-col"
-  }, /*#__PURE__*/React.createElement("h3", {
-    className: "ed-vs-h-sm"
-  }, "vs n8n / Zapier."), /*#__PURE__*/React.createElement("p", null, "Those wire SaaS together in a canvas. OpenSOP is the ", /*#__PURE__*/React.createElement("em", null, "contract for the process itself"), ", versioned in your repo, run by your agents.")), /*#__PURE__*/React.createElement("div", {
-    className: "ed-vs-col"
-  }, /*#__PURE__*/React.createElement("h3", {
-    className: "ed-vs-h-sm"
-  }, "vs a dashboard."), /*#__PURE__*/React.createElement("p", null, "Langfuse and similar tools observe calls in their own UI. With OpenSOP, the receipt lives in your repo \u2014 ", /*#__PURE__*/React.createElement("code", null, "opensop ps"), " and ", /*#__PURE__*/React.createElement("code", null, "opensop watch"), " read it in your terminal.")))), /*#__PURE__*/React.createElement("div", {
-    className: "ed-three",
+    className: "ed-three-col"
+  }, /*#__PURE__*/React.createElement("h3", null, "vs LangGraph / CrewAI / AutoGen"), /*#__PURE__*/React.createElement("p", null, "Those decide ", /*#__PURE__*/React.createElement("em", null, "how an agent thinks"), ". OpenSOP defines ", /*#__PURE__*/React.createElement("em", null, "what a process is allowed to do"), " \u2014 typed steps, an output contract, receipts \u2014 and ", /*#__PURE__*/React.createElement("strong", null, "wraps"), " your agent or orchestrator. It doesn't replace it.")), /*#__PURE__*/React.createElement("div", {
+    className: "ed-three-col"
+  }, /*#__PURE__*/React.createElement("h3", null, "vs n8n / Zapier"), /*#__PURE__*/React.createElement("p", null, "Those wire SaaS together in a canvas. OpenSOP is the ", /*#__PURE__*/React.createElement("em", null, "contract for the process itself"), ", versioned in your repo, run by your agents.")), /*#__PURE__*/React.createElement("div", {
+    className: "ed-three-col"
+  }, /*#__PURE__*/React.createElement("h3", null, "vs a dashboard"), /*#__PURE__*/React.createElement("p", null, "Langfuse and similar tools observe calls in their own UI. With OpenSOP, the receipt lives in your repo \u2014 ", /*#__PURE__*/React.createElement("code", null, "opensop ps"), " and ", /*#__PURE__*/React.createElement("code", null, "opensop watch"), " read it in your terminal."))), /*#__PURE__*/React.createElement("div", {
+    className: "ed-vs-eb",
     style: {
-      marginTop: "2rem"
+      marginTop: "64px"
     }
+  }, "Common objections"), /*#__PURE__*/React.createElement("div", {
+    className: "ed-three"
   }, /*#__PURE__*/React.createElement("div", {
     className: "ed-three-col"
   }, /*#__PURE__*/React.createElement("h3", null, "\"My agents already work.\""), /*#__PURE__*/React.createElement("p", null, "Great \u2014 ", /*#__PURE__*/React.createElement("code", null, "opensop onboard"), " one and ", /*#__PURE__*/React.createElement("code", null, "opensop bench"), " it. If it's already reliable, you lose ten minutes; if it isn't, you found out before your customer did.")), /*#__PURE__*/React.createElement("div", {

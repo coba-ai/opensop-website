@@ -464,24 +464,23 @@ function EditorialPage({ tweaks, setTweak }) {
           <p className="ed-sec-sub">OpenSOP is a <strong>format + a contract + receipts</strong> — not an orchestrator, not a canvas, not a SaaS. It <strong>wraps</strong> what you already have.</p>
         </div>
 
-        <div className="ed-vs-card ed-vs-card-dual">
-          <div className="ed-vs-grid">
-            <div className="ed-vs-col">
-              <h3 className="ed-vs-h-sm">vs LangGraph / CrewAI / AutoGen.</h3>
-              <p>Those decide <em>how an agent thinks</em>. OpenSOP defines <em>what a process is allowed to do</em> — typed steps, an output contract, receipts — and <strong>wraps</strong> your agent or orchestrator. It doesn't replace it.</p>
-            </div>
-            <div className="ed-vs-col">
-              <h3 className="ed-vs-h-sm">vs n8n / Zapier.</h3>
-              <p>Those wire SaaS together in a canvas. OpenSOP is the <em>contract for the process itself</em>, versioned in your repo, run by your agents.</p>
-            </div>
-            <div className="ed-vs-col">
-              <h3 className="ed-vs-h-sm">vs a dashboard.</h3>
-              <p>Langfuse and similar tools observe calls in their own UI. With OpenSOP, the receipt lives in your repo — <code>opensop ps</code> and <code>opensop watch</code> read it in your terminal.</p>
-            </div>
+        <div className="ed-three">
+          <div className="ed-three-col">
+            <h3>vs LangGraph / CrewAI / AutoGen</h3>
+            <p>Those decide <em>how an agent thinks</em>. OpenSOP defines <em>what a process is allowed to do</em> — typed steps, an output contract, receipts — and <strong>wraps</strong> your agent or orchestrator. It doesn't replace it.</p>
+          </div>
+          <div className="ed-three-col">
+            <h3>vs n8n / Zapier</h3>
+            <p>Those wire SaaS together in a canvas. OpenSOP is the <em>contract for the process itself</em>, versioned in your repo, run by your agents.</p>
+          </div>
+          <div className="ed-three-col">
+            <h3>vs a dashboard</h3>
+            <p>Langfuse and similar tools observe calls in their own UI. With OpenSOP, the receipt lives in your repo — <code>opensop ps</code> and <code>opensop watch</code> read it in your terminal.</p>
           </div>
         </div>
 
-        <div className="ed-three" style={{ marginTop: "2rem" }}>
+        <div className="ed-vs-eb" style={{ marginTop: "64px" }}>Common objections</div>
+        <div className="ed-three">
           <div className="ed-three-col">
             <h3>"My agents already work."</h3>
             <p>Great — <code>opensop onboard</code> one and <code>opensop bench</code> it. If it's already reliable, you lose ten minutes; if it isn't, you found out before your customer did.</p>
