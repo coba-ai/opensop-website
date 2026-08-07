@@ -339,8 +339,7 @@ function EditorialPage({ tweaks, setTweak }) {
           <span>SPEC v0.7 · Apache 2.0</span>
         </div>
         <h1 className="ed-hero-h">
-          The model is nondeterministic.<br />
-          Your process <span className="ed-italic">shouldn't be</span>.
+          Make your agents <span className="ed-italic">reliable</span>.
         </h1>
         <p className="ed-hero-sub">
           OpenSOP packages an agent's process as a <strong>file in your repo</strong> — same steps, same output contract, a receipt for every run. Version it, fork it, run it anywhere. One bash file, no server, no account.
