@@ -398,9 +398,9 @@ function EditorialPage({
     className: "ed-eb-sep"
   }, "/"), /*#__PURE__*/React.createElement("span", null, "SPEC v0.7 \xB7 Apache 2.0")), /*#__PURE__*/React.createElement("h1", {
     className: "ed-hero-h"
-  }, "The model is nondeterministic.", /*#__PURE__*/React.createElement("br", null), "Your process ", /*#__PURE__*/React.createElement("span", {
+  }, "Make your agents ", /*#__PURE__*/React.createElement("span", {
     className: "ed-italic"
-  }, "shouldn't be"), "."), /*#__PURE__*/React.createElement("p", {
+  }, "reliable"), "."), /*#__PURE__*/React.createElement("p", {
     className: "ed-hero-sub"
   }, "OpenSOP packages an agent's process as a ", /*#__PURE__*/React.createElement("strong", null, "file in your repo"), " \u2014 same steps, same output contract, a receipt for every run. Version it, fork it, run it anywhere. One bash file, no server, no account."), /*#__PURE__*/React.createElement("p", {
     className: "ed-hero-sub"
