@@ -1122,6 +1122,18 @@ html, body { overflow-x: hidden; }
   border-radius: 999px;
   white-space: nowrap;
 }
+.ed-recipe-badge {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background: color-mix(in srgb, var(--acc) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--acc) 45%, transparent);
+  color: var(--acc);
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
 
 /* pull command row */
 .ed-recipe-pull {

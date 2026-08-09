@@ -25,6 +25,9 @@ const recipes = files.map((filename) => {
   const sop = JSON.parse(raw);
 
   const recipe = sop.recipe || {};
+  const steps = Array.isArray(sop.steps) ? sop.steps : (sop.process && sop.process.steps) || [];
+  // An `llm` step calls the Anthropic API — it needs ANTHROPIC_API_KEY + network.
+  const needs_api_key = steps.some((s) => s && s.type === "llm");
 
   return {
     slug,
@@ -34,6 +37,7 @@ const recipes = files.map((filename) => {
     tags: Array.isArray(recipe.tags) ? recipe.tags : [],
     pull: recipe.install || `opensop pull opensop/${slug}`,
     github_url: `${GITHUB_BASE}/${filename}`,
+    needs_api_key,
   };
 });
 

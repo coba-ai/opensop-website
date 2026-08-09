@@ -309,6 +309,9 @@ function RecipeCard({ recipe }) {
         {recipe.tags.map((tag) => (
           <span className="ed-recipe-tag" key={tag}>{tag}</span>
         ))}
+        {recipe.needs_api_key ? (
+          <span className="ed-recipe-badge" title="Has an llm step — set ANTHROPIC_API_KEY to run">needs API key</span>
+        ) : null}
       </div>
       <div className="ed-recipe-pull">
         <code className="ed-recipe-cmd">{recipe.pull}</code>
@@ -850,7 +853,7 @@ opensop upgrade                        # verified, atomic self-update`}</pre>
           <span className="ed-sec-num">08</span>
           <h2 className="ed-sec-h">Recipe library.</h2>
           <p className="ed-sec-sub">
-            10 real, tested <code>.sop.json</code> processes — ready to pull and run locally.
+            11 real, tested <code>.sop.json</code> processes. All run locally with the CLI; the ones marked <span className="ed-recipe-badge">needs API key</span> have an <code>llm</code> step that calls Anthropic (set <code>ANTHROPIC_API_KEY</code>).
             Each is a file you own; pull one and it lands in your repo, not a third-party platform.{" "}
             <a href="https://github.com/Chosen9115/opensop/tree/main/recipes/opensop" target="_blank" rel="noopener noreferrer">GitHub is the source of truth</a>.
           </p>

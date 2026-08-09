@@ -337,7 +337,10 @@ function RecipeCard({
   }, recipe.tags.map(tag => /*#__PURE__*/React.createElement("span", {
     className: "ed-recipe-tag",
     key: tag
-  }, tag))), /*#__PURE__*/React.createElement("div", {
+  }, tag)), recipe.needs_api_key ? /*#__PURE__*/React.createElement("span", {
+    className: "ed-recipe-badge",
+    title: "Has an llm step \u2014 set ANTHROPIC_API_KEY to run"
+  }, "needs API key") : null), /*#__PURE__*/React.createElement("div", {
     className: "ed-recipe-pull"
   }, /*#__PURE__*/React.createElement("code", {
     className: "ed-recipe-cmd"
@@ -870,7 +873,9 @@ opensop upgrade                        # verified, atomic self-update`), /*#__PU
     className: "ed-sec-h"
   }, "Recipe library."), /*#__PURE__*/React.createElement("p", {
     className: "ed-sec-sub"
-  }, "10 real, tested ", /*#__PURE__*/React.createElement("code", null, ".sop.json"), " processes \u2014 ready to pull and run locally. Each is a file you own; pull one and it lands in your repo, not a third-party platform.", " ", /*#__PURE__*/React.createElement("a", {
+  }, "11 real, tested ", /*#__PURE__*/React.createElement("code", null, ".sop.json"), " processes. All run locally with the CLI; the ones marked ", /*#__PURE__*/React.createElement("span", {
+    className: "ed-recipe-badge"
+  }, "needs API key"), " have an ", /*#__PURE__*/React.createElement("code", null, "llm"), " step that calls Anthropic (set ", /*#__PURE__*/React.createElement("code", null, "ANTHROPIC_API_KEY"), "). Each is a file you own; pull one and it lands in your repo, not a third-party platform.", " ", /*#__PURE__*/React.createElement("a", {
     href: "https://github.com/Chosen9115/opensop/tree/main/recipes/opensop",
     target: "_blank",
     rel: "noopener noreferrer"

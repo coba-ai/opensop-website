@@ -15,7 +15,8 @@ window.OPENSOP_RECIPES = [
       "marketing"
     ],
     "pull": "opensop pull opensop/content-publish-approval",
-    "github_url": "https://github.com/Chosen9115/opensop/blob/main/recipes/opensop/content-publish-approval.sop.json"
+    "github_url": "https://github.com/Chosen9115/opensop/blob/main/recipes/opensop/content-publish-approval.sop.json",
+    "needs_api_key": false
   },
   {
     "slug": "customer-onboarding",
@@ -31,7 +32,8 @@ window.OPENSOP_RECIPES = [
       "agent-sellers"
     ],
     "pull": "opensop pull opensop/customer-onboarding",
-    "github_url": "https://github.com/Chosen9115/opensop/blob/main/recipes/opensop/customer-onboarding.sop.json"
+    "github_url": "https://github.com/Chosen9115/opensop/blob/main/recipes/opensop/customer-onboarding.sop.json",
+    "needs_api_key": false
   },
   {
     "slug": "daily-standup-notes",
@@ -46,7 +48,25 @@ window.OPENSOP_RECIPES = [
       "team"
     ],
     "pull": "opensop pull opensop/daily-standup-notes",
-    "github_url": "https://github.com/Chosen9115/opensop/blob/main/recipes/opensop/daily-standup-notes.sop.json"
+    "github_url": "https://github.com/Chosen9115/opensop/blob/main/recipes/opensop/daily-standup-notes.sop.json",
+    "needs_api_key": false
+  },
+  {
+    "slug": "email-spam-filter",
+    "name": "email-spam-filter",
+    "version": "1.1.0",
+    "description": "ADVISORY LLM spam triage: classify an inbound email (spam/ham + confidence) and RECOMMEND deliver vs quarantine. Fail-safe delivery gate (explicit ham AND confidence >= 0.85). NOTE: LLM content classifiers can be manipulated by crafted email (prompt injection) — the verdict is advisory only, never an authenticated delivery gate; combine with SPF/DKIM/DMARC.",
+    "tags": [
+      "email",
+      "spam",
+      "classification",
+      "filter",
+      "llm",
+      "moderation"
+    ],
+    "pull": "opensop pull opensop/email-spam-filter",
+    "github_url": "https://github.com/Chosen9115/opensop/blob/main/recipes/opensop/email-spam-filter.sop.json",
+    "needs_api_key": true
   },
   {
     "slug": "incident-postmortem",
@@ -61,7 +81,8 @@ window.OPENSOP_RECIPES = [
       "reliability"
     ],
     "pull": "opensop pull opensop/incident-postmortem",
-    "github_url": "https://github.com/Chosen9115/opensop/blob/main/recipes/opensop/incident-postmortem.sop.json"
+    "github_url": "https://github.com/Chosen9115/opensop/blob/main/recipes/opensop/incident-postmortem.sop.json",
+    "needs_api_key": false
   },
   {
     "slug": "lead-qualification",
@@ -76,7 +97,8 @@ window.OPENSOP_RECIPES = [
       "agent-sellers"
     ],
     "pull": "opensop pull opensop/lead-qualification",
-    "github_url": "https://github.com/Chosen9115/opensop/blob/main/recipes/opensop/lead-qualification.sop.json"
+    "github_url": "https://github.com/Chosen9115/opensop/blob/main/recipes/opensop/lead-qualification.sop.json",
+    "needs_api_key": true
   },
   {
     "slug": "meeting-action-items",
@@ -92,7 +114,8 @@ window.OPENSOP_RECIPES = [
       "ai-transformation"
     ],
     "pull": "opensop pull opensop/meeting-action-items",
-    "github_url": "https://github.com/Chosen9115/opensop/blob/main/recipes/opensop/meeting-action-items.sop.json"
+    "github_url": "https://github.com/Chosen9115/opensop/blob/main/recipes/opensop/meeting-action-items.sop.json",
+    "needs_api_key": true
   },
   {
     "slug": "pr-review-gate",
@@ -107,7 +130,8 @@ window.OPENSOP_RECIPES = [
       "quality-gates"
     ],
     "pull": "opensop pull opensop/pr-review-gate",
-    "github_url": "https://github.com/Chosen9115/opensop/blob/main/recipes/opensop/pr-review-gate.sop.json"
+    "github_url": "https://github.com/Chosen9115/opensop/blob/main/recipes/opensop/pr-review-gate.sop.json",
+    "needs_api_key": false
   },
   {
     "slug": "release-checklist",
@@ -122,13 +146,14 @@ window.OPENSOP_RECIPES = [
       "quality-gates"
     ],
     "pull": "opensop pull opensop/release-checklist",
-    "github_url": "https://github.com/Chosen9115/opensop/blob/main/recipes/opensop/release-checklist.sop.json"
+    "github_url": "https://github.com/Chosen9115/opensop/blob/main/recipes/opensop/release-checklist.sop.json",
+    "needs_api_key": false
   },
   {
     "slug": "triage-bug-report",
     "name": "triage-bug-report",
-    "version": "1.0.0",
-    "description": "Walk through a bug report with structured form collection and a judgment step that produces a prioritised triage summary.",
+    "version": "1.1.0",
+    "description": "Triage a bug report with an LLM: assign a P0–P3 priority + rationale, then format a triage summary. Pass the report as process inputs (no interactive form).",
     "tags": [
       "bugs",
       "triage",
@@ -137,7 +162,8 @@ window.OPENSOP_RECIPES = [
       "quality"
     ],
     "pull": "opensop pull opensop/triage-bug-report",
-    "github_url": "https://github.com/Chosen9115/opensop/blob/main/recipes/opensop/triage-bug-report.sop.json"
+    "github_url": "https://github.com/Chosen9115/opensop/blob/main/recipes/opensop/triage-bug-report.sop.json",
+    "needs_api_key": true
   },
   {
     "slug": "weekly-status-digest",
@@ -153,6 +179,7 @@ window.OPENSOP_RECIPES = [
       "ai-transformation"
     ],
     "pull": "opensop pull opensop/weekly-status-digest",
-    "github_url": "https://github.com/Chosen9115/opensop/blob/main/recipes/opensop/weekly-status-digest.sop.json"
+    "github_url": "https://github.com/Chosen9115/opensop/blob/main/recipes/opensop/weekly-status-digest.sop.json",
+    "needs_api_key": false
   }
 ];
