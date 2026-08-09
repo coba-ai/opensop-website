@@ -7,7 +7,13 @@ window.OPENSOP_RECIPES = [
     "name": "content-publish-approval",
     "version": "1.0.0",
     "description": "Collect draft content details via form, gate on editorial approval, then emit a publish record.",
-    "tags": ["content", "publishing", "approval", "editorial", "marketing"],
+    "tags": [
+      "content",
+      "publishing",
+      "approval",
+      "editorial",
+      "marketing"
+    ],
     "pull": "opensop pull opensop/content-publish-approval",
     "github_url": "https://github.com/Chosen9115/opensop/blob/main/recipes/opensop/content-publish-approval.sop.json"
   },
@@ -16,7 +22,14 @@ window.OPENSOP_RECIPES = [
     "name": "customer-onboarding",
     "version": "1.0.0",
     "description": "Collect new customer details via form, gate on a kickoff go/no-go approval, then emit a structured onboarding checklist.",
-    "tags": ["onboarding", "customer-success", "approval", "checklist", "sales", "agent-sellers"],
+    "tags": [
+      "onboarding",
+      "customer-success",
+      "approval",
+      "checklist",
+      "sales",
+      "agent-sellers"
+    ],
     "pull": "opensop pull opensop/customer-onboarding",
     "github_url": "https://github.com/Chosen9115/opensop/blob/main/recipes/opensop/customer-onboarding.sop.json"
   },
@@ -25,7 +38,13 @@ window.OPENSOP_RECIPES = [
     "name": "daily-standup-notes",
     "version": "1.0.0",
     "description": "Collect standup answers (yesterday / today / blockers) via form steps, then format a concise Markdown summary.",
-    "tags": ["standup", "meetings", "notes", "productivity", "team"],
+    "tags": [
+      "standup",
+      "meetings",
+      "notes",
+      "productivity",
+      "team"
+    ],
     "pull": "opensop pull opensop/daily-standup-notes",
     "github_url": "https://github.com/Chosen9115/opensop/blob/main/recipes/opensop/daily-standup-notes.sop.json"
   },
@@ -34,7 +53,13 @@ window.OPENSOP_RECIPES = [
     "name": "incident-postmortem",
     "version": "1.1.0",
     "description": "Collect incident details via form, gate on human sign-off, then emit a structured postmortem Markdown document — or a rejection record if the postmortem is not approved.",
-    "tags": ["incidents", "postmortem", "engineering", "devops", "reliability"],
+    "tags": [
+      "incidents",
+      "postmortem",
+      "engineering",
+      "devops",
+      "reliability"
+    ],
     "pull": "opensop pull opensop/incident-postmortem",
     "github_url": "https://github.com/Chosen9115/opensop/blob/main/recipes/opensop/incident-postmortem.sop.json"
   },
@@ -43,7 +68,13 @@ window.OPENSOP_RECIPES = [
     "name": "lead-qualification",
     "version": "1.1.0",
     "description": "Score and route a sales lead with an LLM step, then format a qualification summary. Pass lead details as process inputs; no interactive form required.",
-    "tags": ["sales", "lead-qualification", "crm", "routing", "agent-sellers"],
+    "tags": [
+      "sales",
+      "lead-qualification",
+      "crm",
+      "routing",
+      "agent-sellers"
+    ],
     "pull": "opensop pull opensop/lead-qualification",
     "github_url": "https://github.com/Chosen9115/opensop/blob/main/recipes/opensop/lead-qualification.sop.json"
   },
@@ -52,7 +83,14 @@ window.OPENSOP_RECIPES = [
     "name": "meeting-action-items",
     "version": "1.1.0",
     "description": "Extract structured action items from meeting notes with an LLM step, then format the list — showcasing OpenSOP's reliability story for agentic extraction. Pass notes as a process input; no interactive form required.",
-    "tags": ["meetings", "action-items", "llm", "productivity", "reliability", "ai-transformation"],
+    "tags": [
+      "meetings",
+      "action-items",
+      "llm",
+      "productivity",
+      "reliability",
+      "ai-transformation"
+    ],
     "pull": "opensop pull opensop/meeting-action-items",
     "github_url": "https://github.com/Chosen9115/opensop/blob/main/recipes/opensop/meeting-action-items.sop.json"
   },
@@ -61,7 +99,13 @@ window.OPENSOP_RECIPES = [
     "name": "pr-review-gate",
     "version": "1.0.0",
     "description": "Collect pull request details via form, gate on reviewer approval or rejection, then emit a formal review record.",
-    "tags": ["pull-requests", "code-review", "approval", "engineering", "quality-gates"],
+    "tags": [
+      "pull-requests",
+      "code-review",
+      "approval",
+      "engineering",
+      "quality-gates"
+    ],
     "pull": "opensop pull opensop/pr-review-gate",
     "github_url": "https://github.com/Chosen9115/opensop/blob/main/recipes/opensop/pr-review-gate.sop.json"
   },
@@ -70,7 +114,13 @@ window.OPENSOP_RECIPES = [
     "name": "release-checklist",
     "version": "1.0.0",
     "description": "Approval-gated release checklist. Each item is an approval step that must be explicitly confirmed before the release is marked ready.",
-    "tags": ["release", "checklist", "devops", "ci-cd", "quality-gates"],
+    "tags": [
+      "release",
+      "checklist",
+      "devops",
+      "ci-cd",
+      "quality-gates"
+    ],
     "pull": "opensop pull opensop/release-checklist",
     "github_url": "https://github.com/Chosen9115/opensop/blob/main/recipes/opensop/release-checklist.sop.json"
   },
@@ -79,7 +129,13 @@ window.OPENSOP_RECIPES = [
     "name": "triage-bug-report",
     "version": "1.0.0",
     "description": "Walk through a bug report with structured form collection and a judgment step that produces a prioritised triage summary.",
-    "tags": ["bugs", "triage", "engineering", "incident-response", "quality"],
+    "tags": [
+      "bugs",
+      "triage",
+      "engineering",
+      "incident-response",
+      "quality"
+    ],
     "pull": "opensop pull opensop/triage-bug-report",
     "github_url": "https://github.com/Chosen9115/opensop/blob/main/recipes/opensop/triage-bug-report.sop.json"
   },
@@ -88,7 +144,14 @@ window.OPENSOP_RECIPES = [
     "name": "weekly-status-digest",
     "version": "1.0.0",
     "description": "Collect weekly wins, risks, and next steps via form, then format a concise Markdown status digest.",
-    "tags": ["status", "reporting", "weekly", "productivity", "team", "ai-transformation"],
+    "tags": [
+      "status",
+      "reporting",
+      "weekly",
+      "productivity",
+      "team",
+      "ai-transformation"
+    ],
     "pull": "opensop pull opensop/weekly-status-digest",
     "github_url": "https://github.com/Chosen9115/opensop/blob/main/recipes/opensop/weekly-status-digest.sop.json"
   }
