@@ -6,6 +6,7 @@ const {
 } = React;
 const WORKFLOWS_2 = window.OPENSOP_WORKFLOWS;
 const STEP_TYPES_2 = window.OPENSOP_STEP_TYPES;
+const RECIPES = window.OPENSOP_RECIPES || [];
 function highlightYaml2(src) {
   return src.replace(/(#.*)$/gm, '<span class="ec-com">$1</span>').replace(/^(\s*-?\s*)([a-zA-Z_][\w-]*)(\s*:)/gm, '$1<span class="ec-key">$2</span>$3').replace(/(:\s*)("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')/g, '$1<span class="ec-str">$2</span>').replace(/(:\s*)(true|false|null)\b/g, '$1<span class="ec-bool">$2</span>').replace(/(:\s*)(\d+(?:\.\d+)?[a-z]*)\b/g, '$1<span class="ec-num">$2</span>');
 }
@@ -308,6 +309,54 @@ function HeroCli() {
     "aria-label": "Copy bench command"
   }, copied ? "Copied" : "Copy")));
 }
+function RecipeCard({
+  recipe
+}) {
+  const [copied, setCopied] = useState2(false);
+  const onCopy = () => {
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(recipe.pull).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1600);
+    });
+  };
+  // Convert slug to display name: "daily-standup-notes" -> "Daily Standup Notes"
+  const displayName = recipe.name.split("-").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+  return /*#__PURE__*/React.createElement("div", {
+    className: "ed-recipe-card"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "ed-recipe-head"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "ed-recipe-name"
+  }, displayName), /*#__PURE__*/React.createElement("span", {
+    className: "ed-recipe-v"
+  }, "v", recipe.version)), /*#__PURE__*/React.createElement("p", {
+    className: "ed-recipe-desc"
+  }, recipe.description), /*#__PURE__*/React.createElement("div", {
+    className: "ed-recipe-tags"
+  }, recipe.tags.map(tag => /*#__PURE__*/React.createElement("span", {
+    className: "ed-recipe-tag",
+    key: tag
+  }, tag)), recipe.needs_api_key ? /*#__PURE__*/React.createElement("span", {
+    className: "ed-recipe-badge",
+    title: "Has an llm step \u2014 set ANTHROPIC_API_KEY to run"
+  }, "needs API key") : null), /*#__PURE__*/React.createElement("div", {
+    className: "ed-recipe-pull"
+  }, /*#__PURE__*/React.createElement("code", {
+    className: "ed-recipe-cmd"
+  }, recipe.pull), /*#__PURE__*/React.createElement("button", {
+    className: `ed-paste-copy ed-recipe-copy ${copied ? "is-copied" : ""}`,
+    onClick: onCopy,
+    "aria-label": `Copy ${recipe.pull}`
+  }, copied ? "Copied" : "Copy")), /*#__PURE__*/React.createElement("div", {
+    className: "ed-recipe-foot"
+  }, /*#__PURE__*/React.createElement("a", {
+    href: recipe.github_url,
+    target: "_blank",
+    rel: "noopener noreferrer",
+    className: "ed-recipe-gh"
+  }, "View on GitHub \u2192")));
+}
 function EditorialPage({
   tweaks,
   setTweak
@@ -360,6 +409,8 @@ function EditorialPage({
   }, "Why not X"), /*#__PURE__*/React.createElement("a", {
     href: "#proof"
   }, "Proof"), /*#__PURE__*/React.createElement("a", {
+    href: "#recipes"
+  }, "Recipes"), /*#__PURE__*/React.createElement("a", {
     href: "https://github.com/Chosen9115/opensop/blob/main/SPEC.md",
     target: "_blank",
     rel: "noopener noreferrer"
@@ -812,13 +863,40 @@ opensop upgrade                        # verified, atomic self-update`), /*#__PU
     target: "_blank",
     rel: "noopener noreferrer"
   }, "docs/AGENTS.md"), ".")), /*#__PURE__*/React.createElement("section", {
+    className: "ed-section ed-section-recipes",
+    id: "recipes"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "ed-sec-head"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "ed-sec-num"
+  }, "08"), /*#__PURE__*/React.createElement("h2", {
+    className: "ed-sec-h"
+  }, "Recipe library."), /*#__PURE__*/React.createElement("p", {
+    className: "ed-sec-sub"
+  }, "11 real, tested ", /*#__PURE__*/React.createElement("code", null, ".sop.json"), " processes. All run locally with the CLI; the ones marked ", /*#__PURE__*/React.createElement("span", {
+    className: "ed-recipe-badge"
+  }, "needs API key"), " have an ", /*#__PURE__*/React.createElement("code", null, "llm"), " step that calls Anthropic (set ", /*#__PURE__*/React.createElement("code", null, "ANTHROPIC_API_KEY"), "). Each is a file you own; pull one and it lands in your repo, not a third-party platform.", " ", /*#__PURE__*/React.createElement("a", {
+    href: "https://github.com/Chosen9115/opensop/tree/main/recipes/opensop",
+    target: "_blank",
+    rel: "noopener noreferrer"
+  }, "GitHub is the source of truth"), "."), /*#__PURE__*/React.createElement("p", {
+    className: "ed-sec-sub",
+    style: {
+      marginTop: "0.5rem"
+    }
+  }, "Install the CLI: ", /*#__PURE__*/React.createElement("code", null, "curl -fsSL https://raw.githubusercontent.com/Chosen9115/opensop/main/cli/install.sh | bash"), " (installs to ", /*#__PURE__*/React.createElement("code", null, "~/.local/bin"), ").", " ", "If that dir isn\u2019t on your PATH yet, ", /*#__PURE__*/React.createElement("code", null, "export PATH=\"$HOME/.local/bin:$PATH\""), " \u2014 then ", /*#__PURE__*/React.createElement("code", null, "opensop pull opensop/<slug>"), " fetches a recipe and ", /*#__PURE__*/React.createElement("code", null, "opensop run ./<slug>.sop.json"), " runs it locally. Apache 2.0.")), /*#__PURE__*/React.createElement("div", {
+    className: "ed-recipe-grid"
+  }, RECIPES.map(recipe => /*#__PURE__*/React.createElement(RecipeCard, {
+    key: recipe.slug,
+    recipe: recipe
+  })))), /*#__PURE__*/React.createElement("section", {
     className: "ed-section ed-section-runtimes",
     id: "runtimes"
   }, /*#__PURE__*/React.createElement("div", {
     className: "ed-sec-head"
   }, /*#__PURE__*/React.createElement("span", {
     className: "ed-sec-num"
-  }, "08"), /*#__PURE__*/React.createElement("h2", {
+  }, "09"), /*#__PURE__*/React.createElement("h2", {
     className: "ed-sec-h"
   }, "CLI is the default. Server is optional."), /*#__PURE__*/React.createElement("p", {
     className: "ed-sec-sub"
