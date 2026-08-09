@@ -879,7 +879,7 @@ opensop upgrade                        # verified, atomic self-update`), /*#__PU
     style: {
       marginTop: "0.5rem"
     }
-  }, "Install the CLI onto your PATH: ", /*#__PURE__*/React.createElement("code", null, "curl -fsSL https://raw.githubusercontent.com/Chosen9115/opensop/main/cli/install.sh | bash"), " ", "\u2014 then ", /*#__PURE__*/React.createElement("code", null, "opensop pull opensop/<slug>"), " fetches a recipe and ", /*#__PURE__*/React.createElement("code", null, "opensop run ./<slug>.sop.json"), " runs it locally. Apache 2.0.")), /*#__PURE__*/React.createElement("div", {
+  }, "Install the CLI: ", /*#__PURE__*/React.createElement("code", null, "curl -fsSL https://raw.githubusercontent.com/Chosen9115/opensop/main/cli/install.sh | bash"), " (installs to ", /*#__PURE__*/React.createElement("code", null, "~/.local/bin"), ").", " ", "If that dir isn\u2019t on your PATH yet, ", /*#__PURE__*/React.createElement("code", null, "export PATH=\"$HOME/.local/bin:$PATH\""), " \u2014 then ", /*#__PURE__*/React.createElement("code", null, "opensop pull opensop/<slug>"), " fetches a recipe and ", /*#__PURE__*/React.createElement("code", null, "opensop run ./<slug>.sop.json"), " runs it locally. Apache 2.0.")), /*#__PURE__*/React.createElement("div", {
     className: "ed-recipe-grid"
   }, RECIPES.map(recipe => /*#__PURE__*/React.createElement(RecipeCard, {
     key: recipe.slug,

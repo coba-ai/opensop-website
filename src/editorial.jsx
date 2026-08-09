@@ -855,8 +855,8 @@ opensop upgrade                        # verified, atomic self-update`}</pre>
             <a href="https://github.com/Chosen9115/opensop/tree/main/recipes/opensop" target="_blank" rel="noopener noreferrer">GitHub is the source of truth</a>.
           </p>
           <p className="ed-sec-sub" style={{ marginTop: "0.5rem" }}>
-            Install the CLI onto your PATH: <code>curl -fsSL https://raw.githubusercontent.com/Chosen9115/opensop/main/cli/install.sh | bash</code>
-            {" "}— then <code>opensop pull opensop/&lt;slug&gt;</code> fetches a recipe and <code>opensop run ./&lt;slug&gt;.sop.json</code> runs it locally. Apache 2.0.
+            Install the CLI: <code>curl -fsSL https://raw.githubusercontent.com/Chosen9115/opensop/main/cli/install.sh | bash</code> (installs to <code>~/.local/bin</code>).
+            {" "}If that dir isn&rsquo;t on your PATH yet, <code>export PATH="$HOME/.local/bin:$PATH"</code> — then <code>opensop pull opensop/&lt;slug&gt;</code> fetches a recipe and <code>opensop run ./&lt;slug&gt;.sop.json</code> runs it locally. Apache 2.0.
           </p>
         </div>
         <div className="ed-recipe-grid">
