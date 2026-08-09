@@ -3,6 +3,7 @@ const { useState: useState2, useEffect: useEffect2, useRef: useRef2 } = React;
 
 const WORKFLOWS_2 = window.OPENSOP_WORKFLOWS;
 const STEP_TYPES_2 = window.OPENSOP_STEP_TYPES;
+const RECIPES = window.OPENSOP_RECIPES || [];
 
 function highlightYaml2(src) {
   return src
@@ -282,6 +283,57 @@ function HeroCli() {
   );
 }
 
+function RecipeCard({ recipe }) {
+  const [copied, setCopied] = useState2(false);
+  const onCopy = () => {
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(recipe.pull).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1600);
+    });
+  };
+  // Convert slug to display name: "daily-standup-notes" -> "Daily Standup Notes"
+  const displayName = recipe.name
+    .split("-")
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ");
+
+  return (
+    <div className="ed-recipe-card">
+      <div className="ed-recipe-head">
+        <span className="ed-recipe-name">{displayName}</span>
+        <span className="ed-recipe-v">v{recipe.version}</span>
+      </div>
+      <p className="ed-recipe-desc">{recipe.description}</p>
+      <div className="ed-recipe-tags">
+        {recipe.tags.map((tag) => (
+          <span className="ed-recipe-tag" key={tag}>{tag}</span>
+        ))}
+      </div>
+      <div className="ed-recipe-pull">
+        <code className="ed-recipe-cmd">{recipe.pull}</code>
+        <button
+          className={`ed-paste-copy ed-recipe-copy ${copied ? "is-copied" : ""}`}
+          onClick={onCopy}
+          aria-label={`Copy ${recipe.pull}`}
+        >
+          {copied ? "Copied" : "Copy"}
+        </button>
+      </div>
+      <div className="ed-recipe-foot">
+        <a
+          href={recipe.github_url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="ed-recipe-gh"
+        >
+          View on GitHub &rarr;
+        </a>
+      </div>
+    </div>
+  );
+}
+
 function EditorialPage({ tweaks, setTweak }) {
   const [wfId, setWfId] = useState2(tweaks.workflow);
   useEffect2(() => setWfId(tweaks.workflow), [tweaks.workflow]);
@@ -310,6 +362,7 @@ function EditorialPage({ tweaks, setTweak }) {
           <a href="#for-you">Who it's for</a>
           <a href="#why-not">Why not X</a>
           <a href="#proof">Proof</a>
+          <a href="#recipes">Recipes</a>
           <a href="https://github.com/Chosen9115/opensop/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">Spec v0.7</a>
           <a href="https://github.com/Chosen9115/opensop/tree/main/docs" target="_blank" rel="noopener noreferrer">Docs</a>
         </nav>
@@ -791,10 +844,32 @@ opensop upgrade                        # verified, atomic self-update`}</pre>
         <p className="ed-sample-meta" style={{ marginTop: "1rem" }}>Every run writes append-only receipts under <code>$OPENSOP_LOCAL_HOME/runs/&lt;id&gt;/</code>. Full reference: <a href="https://github.com/Chosen9115/opensop/tree/main/cli" target="_blank" rel="noopener noreferrer">cli/README.md</a>. Agent-facing guide: <a href="https://github.com/Chosen9115/opensop/blob/main/docs/AGENTS.md" target="_blank" rel="noopener noreferrer">docs/AGENTS.md</a>.</p>
       </section>
 
+      {/* RECIPE LIBRARY */}
+      <section className="ed-section ed-section-recipes" id="recipes">
+        <div className="ed-sec-head">
+          <span className="ed-sec-num">08</span>
+          <h2 className="ed-sec-h">Recipe library.</h2>
+          <p className="ed-sec-sub">
+            10 real, tested <code>.sop.json</code> processes — ready to pull and run locally.
+            Each is a file you own; pull one and it lands in your repo, not a third-party platform.{" "}
+            <a href="https://github.com/Chosen9115/opensop/tree/main/recipes/opensop" target="_blank" rel="noopener noreferrer">GitHub is the source of truth</a>.
+          </p>
+          <p className="ed-sec-sub" style={{ marginTop: "0.5rem" }}>
+            Install the CLI first: <code>curl -fsSL https://raw.githubusercontent.com/Chosen9115/opensop/main/cli/bin/opensop -o opensop &amp;&amp; chmod +x opensop</code>
+            {" "}— then <code>opensop pull opensop/&lt;slug&gt;</code> to fetch any recipe and run it locally with <code>opensop run</code>. Apache 2.0.
+          </p>
+        </div>
+        <div className="ed-recipe-grid">
+          {RECIPES.map((recipe) => (
+            <RecipeCard key={recipe.slug} recipe={recipe} />
+          ))}
+        </div>
+      </section>
+
       {/* CLI VS SERVER */}
       <section className="ed-section ed-section-runtimes" id="runtimes">
         <div className="ed-sec-head">
-          <span className="ed-sec-num">08</span>
+          <span className="ed-sec-num">09</span>
           <h2 className="ed-sec-h">CLI is the default. Server is optional.</h2>
           <p className="ed-sec-sub">The CLI runs processes locally. The reference server adds shared state, audit logs, and a REST API — but nothing forces you to run one. Same process model on both sides — <code>.sop.json</code> locally, <code>.sop.yaml</code> on the server; the spec is the contract.</p>
         </div>

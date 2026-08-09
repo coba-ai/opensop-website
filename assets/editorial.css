@@ -1041,3 +1041,143 @@ html, body { overflow-x: hidden; }
   .ed-loop-pill { font-size: 10.5px; padding: 5px 10px; }
   .ed-loop-note { font-size: 13.5px; }
 }
+
+/* ===== Recipe Library (section 08) ===== */
+
+/* ed-section-recipes — reuses the standard section shell; no new chrome */
+.ed-section-recipes { border-bottom: 1px solid var(--line); }
+
+/* ed-recipe-grid — 3-column masonry-free grid; cards self-align to height */
+.ed-recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 48px;
+}
+
+/* ed-recipe-card — warm paper card matching the editorial palette */
+.ed-recipe-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-2);
+  border: 1px solid var(--line-2);
+  border-radius: 12px;
+  padding: 22px 22px 18px;
+  gap: 12px;
+  transition: border-color 0.15s;
+}
+.ed-recipe-card:hover {
+  border-color: var(--ink-3);
+}
+
+/* card header: name + version badge */
+.ed-recipe-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.ed-recipe-name {
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  flex: 1;
+  min-width: 0;
+  word-break: break-word;
+}
+.ed-recipe-v {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-3);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* description */
+.ed-recipe-desc {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  margin: 0;
+  flex: 1;
+}
+
+/* tag pills */
+.ed-recipe-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.ed-recipe-tag {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  text-transform: lowercase;
+  letter-spacing: 0.02em;
+  background: var(--bg-3);
+  border: 1px solid var(--line-2);
+  color: var(--ink-3);
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* pull command row */
+.ed-recipe-pull {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(20, 17, 10, 0.04);
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+  padding: 8px 10px;
+  min-width: 0;
+}
+.ed-recipe-cmd {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink);
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* override ed-paste-copy to fit inline (not absolute-positioned) */
+.ed-recipe-copy {
+  position: static;
+  flex-shrink: 0;
+  padding: 5px 11px;
+  font-size: 10.5px;
+}
+
+/* footer: view on github link */
+.ed-recipe-foot {
+  margin-top: 2px;
+}
+.ed-recipe-gh {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-3);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.ed-recipe-gh:hover { color: var(--acc); }
+
+/* responsive: 2 columns on tablet */
+@media (max-width: 1024px) {
+  .ed-recipe-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* responsive: single column on mobile */
+@media (max-width: 620px) {
+  .ed-recipe-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .ed-recipe-card { padding: 18px 16px 14px; }
+  .ed-recipe-name { font-size: 13px; }
+  .ed-recipe-desc { font-size: 13.5px; }
+}
