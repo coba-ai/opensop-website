@@ -689,7 +689,31 @@ function EditorialPage({
     href: "https://github.com/Chosen9115/opensop/tree/main/cli/bench/demo",
     target: "_blank",
     rel: "noopener noreferrer"
-  }, "cli/bench/demo/"), ".")), /*#__PURE__*/React.createElement("p", {
+  }, "cli/bench/demo/"), "."), /*#__PURE__*/React.createElement("details", {
+    className: "ed-demo-transcript"
+  }, /*#__PURE__*/React.createElement("summary", null, "Text transcript of the recording"), /*#__PURE__*/React.createElement("p", null, "Same model (Claude Haiku), same meeting-notes fixture, same task \u2014 extract the action items. 10 runs per arm; every output below is replayed from a real measured run, not simulated."), /*#__PURE__*/React.createElement("p", null, /*#__PURE__*/React.createElement("strong", null, "Naive prompt (skill)."), " Three runs return 6, 8, and 7 items \u2014 a different answer each time, as unstructured prose, inventing 3\u20135 phantom action items each run (informal commitments promoted to tasks that were never in the notes\u2019 ACTION ITEMS section). The json-only variant gets valid JSON every time but is still 0/10 exact \u2014 format alone doesn\u2019t fix scope."), /*#__PURE__*/React.createElement("p", null, /*#__PURE__*/React.createElement("strong", null, "openSOP"), " (", /*#__PURE__*/React.createElement("code", null, "opensop run extract-action-items.sop.json"), "). Three runs return byte-identical JSON \u2014 exactly the three real action items (e.g. ", /*#__PURE__*/React.createElement("em", null, "Bob Navarro \u2014 fix the CSV export race condition"), "), zero phantoms."), /*#__PURE__*/React.createElement("p", null, /*#__PURE__*/React.createElement("strong", null, "Scoreboard"), ", from the 60-run ", /*#__PURE__*/React.createElement("code", null, "opensop bench"), " (3 arms \xD7 2 models \xD7 10):"), /*#__PURE__*/React.createElement("table", {
+    className: "ed-demo-transcript-table"
+  }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("th", {
+    scope: "col"
+  }, "Metric"), /*#__PURE__*/React.createElement("th", {
+    scope: "col"
+  }, "skill"), /*#__PURE__*/React.createElement("th", {
+    scope: "col"
+  }, "json-only"), /*#__PURE__*/React.createElement("th", {
+    scope: "col"
+  }, "openSOP"))), /*#__PURE__*/React.createElement("tbody", null, /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("th", {
+    scope: "row"
+  }, "Reliability (exact)"), /*#__PURE__*/React.createElement("td", null, "0/10"), /*#__PURE__*/React.createElement("td", null, "0/10"), /*#__PURE__*/React.createElement("td", null, "10/10")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("th", {
+    scope: "row"
+  }, "Recall (3 real)"), /*#__PURE__*/React.createElement("td", null, "3/3"), /*#__PURE__*/React.createElement("td", null, "3/3"), /*#__PURE__*/React.createElement("td", null, "3/3")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("th", {
+    scope: "row"
+  }, "Phantom items"), /*#__PURE__*/React.createElement("td", null, "+4 median"), /*#__PURE__*/React.createElement("td", null, "+4 median"), /*#__PURE__*/React.createElement("td", null, "+0")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("th", {
+    scope: "row"
+  }, "Valid JSON"), /*#__PURE__*/React.createElement("td", null, "0/10"), /*#__PURE__*/React.createElement("td", null, "10/10"), /*#__PURE__*/React.createElement("td", null, "10/10")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("th", {
+    scope: "row"
+  }, "Output tokens \u2248"), /*#__PURE__*/React.createElement("td", null, "~174"), /*#__PURE__*/React.createElement("td", null, "~190"), /*#__PURE__*/React.createElement("td", null, "~69")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("th", {
+    scope: "row"
+  }, "Speed (median)"), /*#__PURE__*/React.createElement("td", null, "2.69s"), /*#__PURE__*/React.createElement("td", null, "2.51s"), /*#__PURE__*/React.createElement("td", null, "1.56s")))))), /*#__PURE__*/React.createElement("p", {
     className: "ed-sample-meta"
   }, "Run it on your machine \u2014 ", /*#__PURE__*/React.createElement("code", null, "opensop bench"), " (add ", /*#__PURE__*/React.createElement("code", null, "ANTHROPIC_API_KEY"), " for a live run, or ", /*#__PURE__*/React.createElement("code", null, "--stub"), " offline). Full numbers in ", /*#__PURE__*/React.createElement("a", {
     href: "https://github.com/Chosen9115/opensop/tree/main/cli/bench",

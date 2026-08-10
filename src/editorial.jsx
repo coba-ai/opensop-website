@@ -691,6 +691,26 @@ function EditorialPage({ tweaks, setTweak }) {
           <figcaption className="ed-sample-meta">
             The 3-arm comparison, recorded (press play) — replayed from the <strong>real measured runs</strong>, no live API calls. Regenerate it yourself: <code>make demo</code> in <a href="https://github.com/Chosen9115/opensop/tree/main/cli/bench/demo" target="_blank" rel="noopener noreferrer">cli/bench/demo/</a>.
           </figcaption>
+          <details className="ed-demo-transcript">
+            <summary>Text transcript of the recording</summary>
+            <p>Same model (Claude Haiku), same meeting-notes fixture, same task — extract the action items. 10 runs per arm; every output below is replayed from a real measured run, not simulated.</p>
+            <p><strong>Naive prompt (skill).</strong> Three runs return 6, 8, and 7 items — a different answer each time, as unstructured prose, inventing 3–5 phantom action items each run (informal commitments promoted to tasks that were never in the notes&rsquo; ACTION ITEMS section). The json-only variant gets valid JSON every time but is still 0/10 exact — format alone doesn&rsquo;t fix scope.</p>
+            <p><strong>openSOP</strong> (<code>opensop run extract-action-items.sop.json</code>). Three runs return byte-identical JSON — exactly the three real action items (e.g. <em>Bob Navarro — fix the CSV export race condition</em>), zero phantoms.</p>
+            <p><strong>Scoreboard</strong>, from the 60-run <code>opensop bench</code> (3 arms &times; 2 models &times; 10):</p>
+            <table className="ed-demo-transcript-table">
+              <thead>
+                <tr><th scope="col">Metric</th><th scope="col">skill</th><th scope="col">json-only</th><th scope="col">openSOP</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Reliability (exact)</th><td>0/10</td><td>0/10</td><td>10/10</td></tr>
+                <tr><th scope="row">Recall (3 real)</th><td>3/3</td><td>3/3</td><td>3/3</td></tr>
+                <tr><th scope="row">Phantom items</th><td>+4 median</td><td>+4 median</td><td>+0</td></tr>
+                <tr><th scope="row">Valid JSON</th><td>0/10</td><td>10/10</td><td>10/10</td></tr>
+                <tr><th scope="row">Output tokens &asymp;</th><td>~174</td><td>~190</td><td>~69</td></tr>
+                <tr><th scope="row">Speed (median)</th><td>2.69s</td><td>2.51s</td><td>1.56s</td></tr>
+              </tbody>
+            </table>
+          </details>
         </figure>
 
         <p className="ed-sample-meta">Run it on your machine — <code>opensop bench</code> (add <code>ANTHROPIC_API_KEY</code> for a live run, or <code>--stub</code> offline). Full numbers in <a href="https://github.com/Chosen9115/opensop/tree/main/cli/bench" target="_blank" rel="noopener noreferrer">cli/bench/</a>.</p>
