@@ -677,15 +677,19 @@ function EditorialPage({ tweaks, setTweak }) {
         <p className="ed-sample-meta">n=10 is a demo sample, not a statistical claim — the point is the shape. Same model. Same notes. <strong>Reliability 0 to 10/10.</strong></p>
 
         <figure className="ed-demo-figure">
-          <img
-            className="ed-demo-gif"
-            src="assets/media/bench-comparison.gif"
-            alt="Terminal recording of opensop bench: the same action-item task run three ways (skill, json-only, openSOP) side by side, replaying the measured 3-arm comparison."
-            loading="lazy"
+          <video
+            className="ed-demo-video"
+            controls
+            preload="metadata"
+            playsInline
             width="100%"
-          />
+            aria-label="Terminal recording of opensop bench: the same action-item task run three ways (skill, json-only, openSOP), replaying the measured 3-arm comparison."
+          >
+            <source src="assets/media/bench-comparison.mp4" type="video/mp4" />
+            Your browser can&rsquo;t play the recording — <a href="https://github.com/Chosen9115/opensop/tree/main/cli/bench/demo" target="_blank" rel="noopener noreferrer">watch it in cli/bench/demo/</a>.
+          </video>
           <figcaption className="ed-sample-meta">
-            The 3-arm comparison, recorded — replayed from the <strong>real measured runs</strong>, no live API calls. Regenerate it yourself: <code>make demo</code> in <a href="https://github.com/Chosen9115/opensop/tree/main/cli/bench/demo" target="_blank" rel="noopener noreferrer">cli/bench/demo/</a>.
+            The 3-arm comparison, recorded (press play) — replayed from the <strong>real measured runs</strong>, no live API calls. Regenerate it yourself: <code>make demo</code> in <a href="https://github.com/Chosen9115/opensop/tree/main/cli/bench/demo" target="_blank" rel="noopener noreferrer">cli/bench/demo/</a>.
           </figcaption>
         </figure>
 
