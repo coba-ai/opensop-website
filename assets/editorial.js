@@ -667,9 +667,23 @@ function EditorialPage({
     }
   }))), /*#__PURE__*/React.createElement("p", {
     className: "ed-sample-meta"
-  }, "n=10 is a demo sample, not a statistical claim \u2014 the point is the shape. Same model. Same notes. ", /*#__PURE__*/React.createElement("strong", null, "Reliability 0 to 10/10.")), /*#__PURE__*/React.createElement("p", {
+  }, "n=10 is a demo sample, not a statistical claim \u2014 the point is the shape. Same model. Same notes. ", /*#__PURE__*/React.createElement("strong", null, "Reliability 0 to 10/10.")), /*#__PURE__*/React.createElement("figure", {
+    className: "ed-demo-figure"
+  }, /*#__PURE__*/React.createElement("img", {
+    className: "ed-demo-gif",
+    src: "assets/media/bench-comparison.gif",
+    alt: "Terminal recording of opensop bench: the same action-item task run three ways (skill, json-only, openSOP) side by side, replaying the measured 3-arm comparison.",
+    loading: "lazy",
+    width: "100%"
+  }), /*#__PURE__*/React.createElement("figcaption", {
     className: "ed-sample-meta"
-  }, "Run it on your machine \u2014 ", /*#__PURE__*/React.createElement("code", null, "opensop bench"), " (add ", /*#__PURE__*/React.createElement("code", null, "ANTHROPIC_API_KEY"), " for a live run, or ", /*#__PURE__*/React.createElement("code", null, "--stub"), " offline). Full numbers + reproducible video in ", /*#__PURE__*/React.createElement("a", {
+  }, "The 3-arm comparison, recorded \u2014 replayed from the ", /*#__PURE__*/React.createElement("strong", null, "real measured runs"), ", no live API calls. Regenerate it yourself: ", /*#__PURE__*/React.createElement("code", null, "make demo"), " in ", /*#__PURE__*/React.createElement("a", {
+    href: "https://github.com/Chosen9115/opensop/tree/main/cli/bench/demo",
+    target: "_blank",
+    rel: "noopener noreferrer"
+  }, "cli/bench/demo/"), ".")), /*#__PURE__*/React.createElement("p", {
+    className: "ed-sample-meta"
+  }, "Run it on your machine \u2014 ", /*#__PURE__*/React.createElement("code", null, "opensop bench"), " (add ", /*#__PURE__*/React.createElement("code", null, "ANTHROPIC_API_KEY"), " for a live run, or ", /*#__PURE__*/React.createElement("code", null, "--stub"), " offline). Full numbers in ", /*#__PURE__*/React.createElement("a", {
     href: "https://github.com/Chosen9115/opensop/tree/main/cli/bench",
     target: "_blank",
     rel: "noopener noreferrer"

@@ -504,6 +504,21 @@ a.ed-btn-ghost:hover { background: var(--bg-2); }
 /* sample agent-output table */
 .ed-section-sample {}
 .ed-sample-wrap { overflow-x: auto; }
+.ed-demo-figure {
+  margin: 2rem 0 0;
+}
+.ed-demo-gif {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+}
+.ed-demo-figure figcaption {
+  margin-top: 0.75rem;
+}
+
 .ed-sample-table {
   width: 100%; border-collapse: collapse;
   font-family: var(--sans);

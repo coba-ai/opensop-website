@@ -675,7 +675,21 @@ function EditorialPage({ tweaks, setTweak }) {
         </div>
 
         <p className="ed-sample-meta">n=10 is a demo sample, not a statistical claim — the point is the shape. Same model. Same notes. <strong>Reliability 0 to 10/10.</strong></p>
-        <p className="ed-sample-meta">Run it on your machine — <code>opensop bench</code> (add <code>ANTHROPIC_API_KEY</code> for a live run, or <code>--stub</code> offline). Full numbers + reproducible video in <a href="https://github.com/Chosen9115/opensop/tree/main/cli/bench" target="_blank" rel="noopener noreferrer">cli/bench/</a>.</p>
+
+        <figure className="ed-demo-figure">
+          <img
+            className="ed-demo-gif"
+            src="assets/media/bench-comparison.gif"
+            alt="Terminal recording of opensop bench: the same action-item task run three ways (skill, json-only, openSOP) side by side, replaying the measured 3-arm comparison."
+            loading="lazy"
+            width="100%"
+          />
+          <figcaption className="ed-sample-meta">
+            The 3-arm comparison, recorded — replayed from the <strong>real measured runs</strong>, no live API calls. Regenerate it yourself: <code>make demo</code> in <a href="https://github.com/Chosen9115/opensop/tree/main/cli/bench/demo" target="_blank" rel="noopener noreferrer">cli/bench/demo/</a>.
+          </figcaption>
+        </figure>
+
+        <p className="ed-sample-meta">Run it on your machine — <code>opensop bench</code> (add <code>ANTHROPIC_API_KEY</code> for a live run, or <code>--stub</code> offline). Full numbers in <a href="https://github.com/Chosen9115/opensop/tree/main/cli/bench" target="_blank" rel="noopener noreferrer">cli/bench/</a>.</p>
       </section>
 
       {/* A PROCESS IS A FILE */}
