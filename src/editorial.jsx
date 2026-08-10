@@ -698,7 +698,7 @@ function EditorialPage({ tweaks, setTweak }) {
             <p><strong>Act 1 — skill-only (naive prompt).</strong> Prompt (abbreviated from <code>cli/bench/prompts/raw.txt</code>): &ldquo;Read the following meeting notes and extract all action items. For each action item, identify the person responsible (owner) and what they need to do (task). … List the action items you found.&rdquo; Run 3&times;, recorded from 10 measured haiku runs:</p>
             <ul>
               <li><strong>Run 1/3 · 2.85s — 6 items.</strong> Items 1–3 are the three real items above. Phantom items 4–6 (not in the ACTION ITEMS section): Alice Chen — raise staging environment as P1 in infrastructure backlog; Bob Navarro — file a planning ticket for the data-grid library upgrade; Alice Chen — follow up with customers on batch-import escalations.</li>
-              <li><strong>Run 2/3 · 2.96s — 8 items.</strong> Items 1–3 real (with extra dates added). 5 phantom items: Alice Chen — raise staging reliability as a P1 issue; Bob Navarro — file a data-grid upgrade ticket for the sprint; Carol Singh — review the UX flow for batch-import edge cases; Alice Chen — follow up with two customers on escalations; Carol Chen — review PRs within 24 hours going forward.</li>
+              <li><strong>Run 2/3 · 2.96s — 8 items.</strong> Real items, reworded with invented dates: (1) Bob Navarro — fix the CSV export race condition before August 12; (2) Carol Singh — complete the WCAG 2.1 AA accessibility audit by August 15; (3) Dave Wu — write additional integration tests for payments-flow. 5 phantom items: Alice Chen — raise the staging environment reliability as a P1 issue; Bob Navarro — file a ticket for the data-grid library upgrade sprint; Carol Singh — review the UX flow for batch-import edge cases; Alice Chen — follow up with the two customers on escalations; Carol Chen — review PRs within 24 hours going forward.</li>
               <li><strong>Run 3/3 · 2.69s — 7 items.</strong> Items 1–3 real. 4 phantom items: Alice Chen — follow up with escalation customers; Alice Chen — raise staging P1 in infrastructure backlog; Bob Navarro — file data-grid upgrade ticket; Carol Singh — review batch-import UX flow.</li>
             </ul>
             <p>Three runs → three different answers, unstructured prose, inventing 3–5 phantom action items each time. (The json-only variant returns valid JSON 10/10 but is still 0/10 exact — format alone doesn&rsquo;t fix scope.)</p>
@@ -721,11 +721,13 @@ function EditorialPage({ tweaks, setTweak }) {
                 <tr><th scope="row">Recall (3 real)</th><td>3/3</td><td>3/3</td><td>3/3</td></tr>
                 <tr><th scope="row">Phantom items</th><td>+4 median</td><td>+4 median</td><td>+0</td></tr>
                 <tr><th scope="row">Valid JSON</th><td>0/10</td><td>10/10</td><td>10/10</td></tr>
-                <tr><th scope="row">Output tokens &asymp;</th><td>~174</td><td>~190</td><td>~69</td></tr>
-                <tr><th scope="row">Speed (median)</th><td>2.69s</td><td>2.51s</td><td>1.56s</td></tr>
+                <tr><th scope="row">Output tokens &asymp;</th><td>~174</td><td>~190</td><td>~69 (2.5&times; fewer)</td></tr>
+                <tr><th scope="row">Speed (median)</th><td>2.69s</td><td>2.51s</td><td>1.56s (1.7&times; faster)</td></tr>
                 <tr><th scope="row">Consistent on</th><td>Haiku+Sonnet</td><td>Haiku+Sonnet</td><td>Haiku+Sonnet</td></tr>
               </tbody>
             </table>
+            <p>Scoreboard notes shown on screen: recall is 3/3 in every arm — the model always finds the real items; the failure is scope-creep, where naive prompts promote informal commitments to action items; json-only proves format alone doesn&rsquo;t fix it — only the encoded scope rule does.</p>
+            <p>Closing card: &ldquo;A process is a file. Declare it, run it, get the same result every time. — OpenSOP&rdquo; (opensop.ai · github.com/Chosen9115/opensop).</p>
           </details>
         </figure>
 
