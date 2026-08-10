@@ -536,6 +536,14 @@ a.ed-btn-ghost:hover { background: var(--bg-2); }
   border: 1px solid var(--line); padding: 0.3rem 0.5rem; text-align: left;
 }
 .ed-demo-transcript-table thead th { background: var(--bg-2); }
+.ed-demo-transcript-pre {
+  font-family: var(--mono, monospace); font-size: 0.8rem;
+  background: var(--bg-2); border: 1px solid var(--line);
+  border-radius: 6px; padding: 0.6rem 0.75rem; overflow-x: auto;
+  white-space: pre; margin: 0.5rem 0;
+}
+.ed-demo-transcript ul { margin: 0.6rem 0; padding-left: 1.2rem; }
+.ed-demo-transcript li { margin: 0.4rem 0; }
 
 .ed-sample-table {
   width: 100%; border-collapse: collapse;

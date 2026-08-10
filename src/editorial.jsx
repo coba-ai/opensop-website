@@ -693,10 +693,25 @@ function EditorialPage({ tweaks, setTweak }) {
           </figcaption>
           <details className="ed-demo-transcript">
             <summary>Text transcript of the recording</summary>
-            <p>Same model (Claude Haiku), same meeting-notes fixture, same task — extract the action items. 10 runs per arm; every output below is replayed from a real measured run, not simulated.</p>
-            <p><strong>Naive prompt (skill).</strong> Three runs return 6, 8, and 7 items — a different answer each time, as unstructured prose, inventing 3–5 phantom action items each run (informal commitments promoted to tasks that were never in the notes&rsquo; ACTION ITEMS section). The json-only variant gets valid JSON every time but is still 0/10 exact — format alone doesn&rsquo;t fix scope.</p>
-            <p><strong>openSOP</strong> (<code>opensop run extract-action-items.sop.json</code>). Three runs return byte-identical JSON — exactly the three real action items (e.g. <em>Bob Navarro — fix the CSV export race condition</em>), zero phantoms.</p>
-            <p><strong>Scoreboard</strong>, from the 60-run <code>opensop bench</code> (3 arms &times; 2 models &times; 10):</p>
+            <p><strong>Setup.</strong> Same model (Claude Haiku), same meeting-notes fixture, same task. 10 runs per arm; every output below is replayed from a real measured run, not simulated. The three <em>real</em> action items in the notes&rsquo; ACTION ITEMS section are: (1) Bob Navarro — fix the CSV export race condition; (2) Carol Singh — complete the WCAG 2.1 AA accessibility audit; (3) Dave Wu — write integration tests for payments-flow edge cases.</p>
+
+            <p><strong>Act 1 — skill-only (naive prompt).</strong> Prompt (abbreviated from <code>cli/bench/prompts/raw.txt</code>): &ldquo;Read the following meeting notes and extract all action items. For each action item, identify the person responsible (owner) and what they need to do (task). … List the action items you found.&rdquo; Run 3&times;, recorded from 10 measured haiku runs:</p>
+            <ul>
+              <li><strong>Run 1/3 · 2.85s — 6 items.</strong> Items 1–3 are the three real items above. Phantom items 4–6 (not in the ACTION ITEMS section): Alice Chen — raise staging environment as P1 in infrastructure backlog; Bob Navarro — file a planning ticket for the data-grid library upgrade; Alice Chen — follow up with customers on batch-import escalations.</li>
+              <li><strong>Run 2/3 · 2.96s — 8 items.</strong> Items 1–3 real (with extra dates added). 5 phantom items: Alice Chen — raise staging reliability as a P1 issue; Bob Navarro — file a data-grid upgrade ticket for the sprint; Carol Singh — review the UX flow for batch-import edge cases; Alice Chen — follow up with two customers on escalations; Carol Chen — review PRs within 24 hours going forward.</li>
+              <li><strong>Run 3/3 · 2.69s — 7 items.</strong> Items 1–3 real. 4 phantom items: Alice Chen — follow up with escalation customers; Alice Chen — raise staging P1 in infrastructure backlog; Bob Navarro — file data-grid upgrade ticket; Carol Singh — review batch-import UX flow.</li>
+            </ul>
+            <p>Three runs → three different answers, unstructured prose, inventing 3–5 phantom action items each time. (The json-only variant returns valid JSON 10/10 but is still 0/10 exact — format alone doesn&rsquo;t fix scope.)</p>
+
+            <p><strong>Act 2 — openSOP.</strong> Process: <code>cli/bench/processes/extract-action-items.sop.json</code>; key additions are a scope rule (ACTION ITEMS heading only) plus a strict JSON schema. Command: <code>opensop run extract-action-items.sop.json</code>. Run 3&times;, recorded from 10 measured haiku runs — Run 1 (1.56s), Run 2 (1.49s), Run 3 (1.63s) each return byte-identical JSON:</p>
+            <pre className="ed-demo-transcript-pre">{`{"action_items":[
+  {"owner":"Bob Navarro","task":"Fix the CSV export race condition"},
+  {"owner":"Carol Singh","task":"Complete the WCAG 2.1 AA accessibility audit"},
+  {"owner":"Dave Wu","task":"Write integration tests for payments-flow edge cases"}
+]}`}</pre>
+            <p>Three runs → identical, valid JSON, exactly the three real items, zero phantoms.</p>
+
+            <p><strong>Act 3 — scoreboard</strong>, from the 60-run <code>opensop bench</code> (3 arms &times; 2 models &times; 10):</p>
             <table className="ed-demo-transcript-table">
               <thead>
                 <tr><th scope="col">Metric</th><th scope="col">skill</th><th scope="col">json-only</th><th scope="col">openSOP</th></tr>
@@ -708,6 +723,7 @@ function EditorialPage({ tweaks, setTweak }) {
                 <tr><th scope="row">Valid JSON</th><td>0/10</td><td>10/10</td><td>10/10</td></tr>
                 <tr><th scope="row">Output tokens &asymp;</th><td>~174</td><td>~190</td><td>~69</td></tr>
                 <tr><th scope="row">Speed (median)</th><td>2.69s</td><td>2.51s</td><td>1.56s</td></tr>
+                <tr><th scope="row">Consistent on</th><td>Haiku+Sonnet</td><td>Haiku+Sonnet</td><td>Haiku+Sonnet</td></tr>
               </tbody>
             </table>
           </details>
