@@ -504,6 +504,96 @@ a.ed-btn-ghost:hover { background: var(--bg-2); }
 /* sample agent-output table */
 .ed-section-sample {}
 .ed-sample-wrap { overflow-x: auto; }
+.ed-demo-figure {
+  margin: 2.5rem 0 0;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+.ed-demo-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+}
+.ed-demo-figure figcaption {
+  margin-top: 0.75rem;
+}
+.ed-demo-transcript {
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.ed-demo-transcript > summary {
+  cursor: pointer;
+  color: var(--ink-2);
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+}
+.ed-demo-transcript > summary::before {
+  content: "▶";
+  font-size: 10px;
+  color: var(--acc);
+  transition: transform 0.15s;
+}
+details[open].ed-demo-transcript > summary::before {
+  transform: rotate(90deg);
+}
+.ed-demo-transcript > summary::-webkit-details-marker { display: none; }
+.ed-demo-transcript > summary:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.ed-demo-transcript p { margin: 0.75rem 0; }
+.ed-demo-transcript-table {
+  width: 100%; border-collapse: collapse; margin-top: 0.75rem;
+  font-family: var(--mono); font-size: 12.5px;
+  overflow-x: auto; display: block;
+}
+.ed-demo-transcript-table th,
+.ed-demo-transcript-table td {
+  border: 1px solid var(--line); padding: 8px 12px; text-align: left;
+  white-space: nowrap;
+}
+.ed-demo-transcript-table thead th { background: var(--bg-2); }
+.ed-demo-transcript-pre {
+  font-family: var(--mono); font-size: 12px;
+  background: var(--bg-2); border: 1px solid var(--line);
+  border-radius: 6px; padding: 12px 14px; overflow-x: auto;
+  white-space: pre; margin: 0.5rem 0;
+}
+.ed-demo-transcript ul { margin: 0.6rem 0; padding-left: 1.4rem; }
+.ed-demo-transcript li { margin: 0.5rem 0; }
+
+/* small label above code samples in the three-column comparison */
+.ed-sample-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-3);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0 0 6px;
+}
+/* compact variant of ed-yaml-code for the inline comparison column */
+.ed-yaml-code-sm {
+  font-size: 11px;
+  height: auto;
+  max-height: 200px;
+  margin-bottom: 12px;
+}
+
 .ed-sample-table {
   width: 100%; border-collapse: collapse;
   font-family: var(--sans);

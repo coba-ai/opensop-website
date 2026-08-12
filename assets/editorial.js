@@ -528,13 +528,13 @@ function EditorialPage({
   }, "Three things are biting you."), /*#__PURE__*/React.createElement("p", {
     className: "ed-sec-sub"
   }, "You're building on agents. These problems don't go away by upgrading the model.")), /*#__PURE__*/React.createElement("div", {
-    className: "ed-why-scene"
+    className: "ed-three"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "ed-why-col"
+    className: "ed-three-col"
   }, /*#__PURE__*/React.createElement("h3", null, "Reliability."), /*#__PURE__*/React.createElement("p", null, "The demo worked. The 400th run gave a different answer, a different shape, or a confident lie. You can't put your name on output that changes every run."), /*#__PURE__*/React.createElement("p", null, /*#__PURE__*/React.createElement("strong", null, "OpenSOP's answer:"), " A process declares its steps; each declares what it requires and returns; outputs validate against a schema. When a step can't meet its contract, the runtime ", /*#__PURE__*/React.createElement("strong", null, "stops"), " \u2014 it never asks the LLM to launder the gap. Prove the gain yourself: ", /*#__PURE__*/React.createElement("code", null, "opensop bench"), ".")), /*#__PURE__*/React.createElement("div", {
-    className: "ed-why-col"
+    className: "ed-three-col"
   }, /*#__PURE__*/React.createElement("h3", null, "Portability."), /*#__PURE__*/React.createElement("p", null, "The \"skill\" is trapped in a prompt and a specific setup. Move it and you rebuild everything. It isn't a file you can ship."), /*#__PURE__*/React.createElement("p", null, /*#__PURE__*/React.createElement("strong", null, "OpenSOP's answer:"), " It's a ", /*#__PURE__*/React.createElement("strong", null, "plain file in your repo."), " Nothing to export, nothing to migrate \u2014 ", /*#__PURE__*/React.createElement("strong", null, "git is the versioning."), " Fork it, ship it in a commit. Runs on the local CLI with no account; the server is optional.")), /*#__PURE__*/React.createElement("div", {
-    className: "ed-why-col"
+    className: "ed-three-col"
   }, /*#__PURE__*/React.createElement("h3", null, "Auditability."), /*#__PURE__*/React.createElement("p", null, "An agent did something wrong in production and there's no trace of which step. No receipts, no way to prove what happened."), /*#__PURE__*/React.createElement("p", null, /*#__PURE__*/React.createElement("strong", null, "OpenSOP's answer:"), " Every run writes ", /*#__PURE__*/React.createElement("strong", null, "append-only receipts"), " (", /*#__PURE__*/React.createElement("code", null, "manifest.json"), " / ", /*#__PURE__*/React.createElement("code", null, "audit.jsonl"), " / ", /*#__PURE__*/React.createElement("code", null, "context.json"), ") to your repo \u2014 not another dashboard. ", /*#__PURE__*/React.createElement("code", null, "opensop ps"), " and ", /*#__PURE__*/React.createElement("code", null, "opensop watch"), " show what's running, scheduled, and last-status, in your terminal."))), /*#__PURE__*/React.createElement("p", {
     className: "ed-sample-meta",
     style: {
@@ -623,28 +623,20 @@ function EditorialPage({
   }, /*#__PURE__*/React.createElement("table", {
     className: "ed-sample-table"
   }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("th", null, "Model"), /*#__PURE__*/React.createElement("th", null, "Arm"), /*#__PURE__*/React.createElement("th", null, "Recall (found 3 real)"), /*#__PURE__*/React.createElement("th", null, "Valid JSON"), /*#__PURE__*/React.createElement("th", null, "Exact & usable"), /*#__PURE__*/React.createElement("th", null, "Phantom items"), /*#__PURE__*/React.createElement("th", null, "Median time"))), /*#__PURE__*/React.createElement("tbody", null, /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, "Haiku"), /*#__PURE__*/React.createElement("td", null, "skill"), /*#__PURE__*/React.createElement("td", null, "3/3"), /*#__PURE__*/React.createElement("td", null, "0/10"), /*#__PURE__*/React.createElement("td", null, "0/10"), /*#__PURE__*/React.createElement("td", null, "+4"), /*#__PURE__*/React.createElement("td", null, "2.69 s")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, "Haiku"), /*#__PURE__*/React.createElement("td", null, "json-only"), /*#__PURE__*/React.createElement("td", null, "3/3"), /*#__PURE__*/React.createElement("td", null, "10/10"), /*#__PURE__*/React.createElement("td", null, "0/10"), /*#__PURE__*/React.createElement("td", null, "+4"), /*#__PURE__*/React.createElement("td", null, "2.51 s")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "Haiku")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "openSOP")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "3/3")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "10/10")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "10/10")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "+0")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "1.56 s"))), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, "Sonnet"), /*#__PURE__*/React.createElement("td", null, "skill"), /*#__PURE__*/React.createElement("td", null, "3/3"), /*#__PURE__*/React.createElement("td", null, "0/10"), /*#__PURE__*/React.createElement("td", null, "0/10"), /*#__PURE__*/React.createElement("td", null, "+5"), /*#__PURE__*/React.createElement("td", null, "5.49 s")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, "Sonnet"), /*#__PURE__*/React.createElement("td", null, "json-only"), /*#__PURE__*/React.createElement("td", null, "3/3"), /*#__PURE__*/React.createElement("td", null, "10/10"), /*#__PURE__*/React.createElement("td", null, "0/10"), /*#__PURE__*/React.createElement("td", null, "+3"), /*#__PURE__*/React.createElement("td", null, "3.85 s")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "Sonnet")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "openSOP")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "3/3")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "10/10")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "10/10")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "+0")), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, "2.68 s")))))), /*#__PURE__*/React.createElement("div", {
-    className: "ed-why-scene",
+    className: "ed-three",
     style: {
       marginTop: "2rem"
     }
   }, /*#__PURE__*/React.createElement("div", {
-    className: "ed-why-col"
+    className: "ed-three-col"
   }, /*#__PURE__*/React.createElement("h3", null, "Read it honestly."), /*#__PURE__*/React.createElement("p", null, /*#__PURE__*/React.createElement("strong", null, "Recall is 3/3 in every arm."), " The model is ", /*#__PURE__*/React.createElement("em", null, "not"), " the problem \u2014 it always finds the three real action items. This isn't a strawman where the naive prompt \"can't read.\""), /*#__PURE__*/React.createElement("p", null, /*#__PURE__*/React.createElement("strong", null, "The failure is scope-creep."), " Every naive run inflates 3 real items into 6-8 by promoting informal commitments \u2014 a ", /*#__PURE__*/React.createElement("em", null, "different set every run"), ".")), /*#__PURE__*/React.createElement("div", {
-    className: "ed-why-col"
+    className: "ed-three-col"
   }, /*#__PURE__*/React.createElement("h3", null, "The control that matters."), /*#__PURE__*/React.createElement("p", null, "The ", /*#__PURE__*/React.createElement("strong", null, "json-only arm"), " is the point: asking for JSON gives 10/10 valid structure and ", /*#__PURE__*/React.createElement("strong", null, "still 0/10 exact"), " \u2014 it keeps inventing 3-5 phantom items. ", /*#__PURE__*/React.createElement("strong", null, "Format alone doesn't buy reliability."), " Only the encoded scope rule does."), /*#__PURE__*/React.createElement("p", null, "openSOP: 10/10 exact, zero phantoms, ~2x faster. Its schema-constrained output was ", /*#__PURE__*/React.createElement("strong", null, "byte-identical across all 10 runs"), " in this benchmark \u2014 a measured result on this task, not a promise about every LLM step.")), /*#__PURE__*/React.createElement("div", {
-    className: "ed-why-col"
+    className: "ed-three-col"
   }, /*#__PURE__*/React.createElement("h3", null, "One failing vs. one passing output."), /*#__PURE__*/React.createElement("p", {
-    style: {
-      fontSize: "0.75rem",
-      opacity: 0.7,
-      marginBottom: "0.3rem"
-    }
+    className: "ed-sample-label"
   }, "skill (naive) \u2014 prose, 6 items, different set next run:"), /*#__PURE__*/React.createElement("pre", {
-    className: "ed-yaml-code",
-    style: {
-      fontSize: "0.7rem",
-      marginBottom: "0.75rem"
-    }
+    className: "ed-yaml-code ed-yaml-code-sm"
   }, `Action Items
 1. Bob -- Fix CSV export race condition before 2026-08-12.
 2. Carol -- Complete accessibility audit by 2026-08-15.
@@ -652,24 +644,71 @@ function EditorialPage({
 4. Bob -- File planning ticket for data-grid sprint.
 5. Alice -- Follow up on batch-import escalations.
 6. Alice -- Raise staging reliability as P1.`), /*#__PURE__*/React.createElement("p", {
-    style: {
-      fontSize: "0.75rem",
-      opacity: 0.7,
-      marginBottom: "0.3rem"
-    }
-  }, "openSOP -- exactly the three, structured, identical every run:"), /*#__PURE__*/React.createElement("pre", {
-    className: "ed-yaml-code",
-    style: {
-      fontSize: "0.7rem"
-    },
+    className: "ed-sample-label"
+  }, "openSOP \u2014 the three real items, structured, 10/10 exact in this benchmark:"), /*#__PURE__*/React.createElement("pre", {
+    className: "ed-yaml-code ed-yaml-code-sm",
     dangerouslySetInnerHTML: {
       __html: highlightJson('{"action_items":[\n  {"owner":"Bob","task":"Fix CSV export race condition"},\n  {"owner":"Carol","task":"Complete accessibility audit"},\n  {"owner":"Dave","task":"Write integration tests"}]}')
     }
   }))), /*#__PURE__*/React.createElement("p", {
     className: "ed-sample-meta"
-  }, "n=10 is a demo sample, not a statistical claim \u2014 the point is the shape. Same model. Same notes. ", /*#__PURE__*/React.createElement("strong", null, "Reliability 0 to 10/10.")), /*#__PURE__*/React.createElement("p", {
+  }, "n=10 is a demo sample, not a statistical claim \u2014 the point is the shape. Same model. Same notes. ", /*#__PURE__*/React.createElement("strong", null, "Reliability 0 to 10/10.")), /*#__PURE__*/React.createElement("figure", {
+    className: "ed-demo-figure"
+  }, /*#__PURE__*/React.createElement("video", {
+    className: "ed-demo-video",
+    controls: true,
+    preload: "metadata",
+    playsInline: true,
+    width: "100%",
+    "aria-label": "Terminal recording of opensop bench: the same action-item task run three ways (skill, json-only, openSOP), replaying the measured 3-arm comparison."
+  }, /*#__PURE__*/React.createElement("source", {
+    src: "assets/media/bench-comparison.mp4",
+    type: "video/mp4"
+  }), "Your browser can\u2019t play the recording \u2014 ", /*#__PURE__*/React.createElement("a", {
+    href: "https://github.com/Chosen9115/opensop/tree/main/cli/bench/demo",
+    target: "_blank",
+    rel: "noopener noreferrer"
+  }, "watch it in cli/bench/demo/"), "."), /*#__PURE__*/React.createElement("figcaption", {
     className: "ed-sample-meta"
-  }, "Run it on your machine \u2014 ", /*#__PURE__*/React.createElement("code", null, "opensop bench"), " (add ", /*#__PURE__*/React.createElement("code", null, "ANTHROPIC_API_KEY"), " for a live run, or ", /*#__PURE__*/React.createElement("code", null, "--stub"), " offline). Full numbers + reproducible video in ", /*#__PURE__*/React.createElement("a", {
+  }, "The 3-arm comparison, recorded (press play) \u2014 replayed from the ", /*#__PURE__*/React.createElement("strong", null, "real measured runs"), ", no live API calls. Regenerate it yourself: ", /*#__PURE__*/React.createElement("code", null, "make demo"), " in ", /*#__PURE__*/React.createElement("a", {
+    href: "https://github.com/Chosen9115/opensop/tree/main/cli/bench/demo",
+    target: "_blank",
+    rel: "noopener noreferrer"
+  }, "cli/bench/demo/"), ".")), /*#__PURE__*/React.createElement("details", {
+    className: "ed-demo-transcript"
+  }, /*#__PURE__*/React.createElement("summary", null, "Text transcript of the recording"), /*#__PURE__*/React.createElement("p", null, /*#__PURE__*/React.createElement("strong", null, "Setup."), " Same model (Claude Haiku), same meeting-notes fixture, same task. 10 runs per arm; every output below is replayed from a real measured run, not simulated. The three ", /*#__PURE__*/React.createElement("em", null, "real"), " action items in the notes\u2019 ACTION ITEMS section are: (1) Bob Navarro \u2014 fix the CSV export race condition; (2) Carol Singh \u2014 complete the WCAG 2.1 AA accessibility audit; (3) Dave Wu \u2014 write integration tests for payments-flow edge cases."), /*#__PURE__*/React.createElement("p", null, /*#__PURE__*/React.createElement("strong", null, "Act 1 \u2014 skill-only (naive prompt)."), " Prompt (abbreviated from ", /*#__PURE__*/React.createElement("code", null, "cli/bench/prompts/raw.txt"), "): \u201CRead the following meeting notes and extract all action items. For each action item, identify the person responsible (owner) and what they need to do (task). \u2026 List the action items you found.\u201D Run 3\xD7, recorded from 10 measured haiku runs:"), /*#__PURE__*/React.createElement("ul", null, /*#__PURE__*/React.createElement("li", null, /*#__PURE__*/React.createElement("strong", null, "Run 1/3 \xB7 2.85s \u2014 6 items."), " Items 1\u20133 are the three real items above. Phantom items 4\u20136 (not in the ACTION ITEMS section): Alice Chen \u2014 raise staging environment as P1 in infrastructure backlog; Bob Navarro \u2014 file a planning ticket for the data-grid library upgrade; Alice Chen \u2014 follow up with customers on batch-import escalations."), /*#__PURE__*/React.createElement("li", null, /*#__PURE__*/React.createElement("strong", null, "Run 2/3 \xB7 2.96s \u2014 8 items."), " Real items, reworded with invented dates: (1) Bob Navarro \u2014 fix the CSV export race condition before August 12; (2) Carol Singh \u2014 complete the WCAG 2.1 AA accessibility audit by August 15; (3) Dave Wu \u2014 write additional integration tests for payments-flow. 5 phantom items: Alice Chen \u2014 raise the staging environment reliability as a P1 issue; Bob Navarro \u2014 file a ticket for the data-grid library upgrade sprint; Carol Singh \u2014 review the UX flow for batch-import edge cases; Alice Chen \u2014 follow up with the two customers on escalations; Carol Chen \u2014 review PRs within 24 hours going forward."), /*#__PURE__*/React.createElement("li", null, /*#__PURE__*/React.createElement("strong", null, "Run 3/3 \xB7 2.69s \u2014 7 items."), " Items 1\u20133 real. 4 phantom items: Alice Chen \u2014 follow up with escalation customers; Alice Chen \u2014 raise staging P1 in infrastructure backlog; Bob Navarro \u2014 file data-grid upgrade ticket; Carol Singh \u2014 review batch-import UX flow.")), /*#__PURE__*/React.createElement("p", null, "Three runs \u2192 three different answers, unstructured prose, inventing 3\u20135 phantom action items each time. (The json-only variant returns valid JSON 10/10 but is still 0/10 exact \u2014 format alone doesn\u2019t fix scope.)"), /*#__PURE__*/React.createElement("p", null, /*#__PURE__*/React.createElement("strong", null, "Act 2 \u2014 openSOP."), " Process: ", /*#__PURE__*/React.createElement("code", null, "cli/bench/processes/extract-action-items.sop.json"), "; key additions are a scope rule (ACTION ITEMS heading only) plus a strict JSON schema. Command: ", /*#__PURE__*/React.createElement("code", null, "opensop run extract-action-items.sop.json"), ". Run 3\xD7, recorded from 10 measured haiku runs \u2014 Run 1 (1.56s), Run 2 (1.49s), Run 3 (1.63s) each return byte-identical JSON:"), /*#__PURE__*/React.createElement("pre", {
+    className: "ed-demo-transcript-pre"
+  }, `{"action_items":[
+  {"owner":"Bob Navarro","task":"Fix the CSV export race condition"},
+  {"owner":"Carol Singh","task":"Complete the WCAG 2.1 AA accessibility audit"},
+  {"owner":"Dave Wu","task":"Write integration tests for payments-flow edge cases"}
+]}`), /*#__PURE__*/React.createElement("p", null, "Three runs \u2192 identical, valid JSON, exactly the three real items, zero phantoms."), /*#__PURE__*/React.createElement("p", null, /*#__PURE__*/React.createElement("strong", null, "Act 3 \u2014 scoreboard"), ", from the 60-run ", /*#__PURE__*/React.createElement("code", null, "opensop bench"), " (3 arms \xD7 2 models \xD7 10):"), /*#__PURE__*/React.createElement("table", {
+    className: "ed-demo-transcript-table"
+  }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("th", {
+    scope: "col"
+  }, "Metric"), /*#__PURE__*/React.createElement("th", {
+    scope: "col"
+  }, "skill"), /*#__PURE__*/React.createElement("th", {
+    scope: "col"
+  }, "json-only"), /*#__PURE__*/React.createElement("th", {
+    scope: "col"
+  }, "openSOP"))), /*#__PURE__*/React.createElement("tbody", null, /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("th", {
+    scope: "row"
+  }, "Reliability (exact)"), /*#__PURE__*/React.createElement("td", null, "0/10"), /*#__PURE__*/React.createElement("td", null, "0/10"), /*#__PURE__*/React.createElement("td", null, "10/10")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("th", {
+    scope: "row"
+  }, "Recall (3 real)"), /*#__PURE__*/React.createElement("td", null, "3/3"), /*#__PURE__*/React.createElement("td", null, "3/3"), /*#__PURE__*/React.createElement("td", null, "3/3")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("th", {
+    scope: "row"
+  }, "Phantom items"), /*#__PURE__*/React.createElement("td", null, "+4 median"), /*#__PURE__*/React.createElement("td", null, "+4 median"), /*#__PURE__*/React.createElement("td", null, "+0")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("th", {
+    scope: "row"
+  }, "Valid JSON"), /*#__PURE__*/React.createElement("td", null, "0/10"), /*#__PURE__*/React.createElement("td", null, "10/10"), /*#__PURE__*/React.createElement("td", null, "10/10")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("th", {
+    scope: "row"
+  }, "Output tokens \u2248"), /*#__PURE__*/React.createElement("td", null, "~174"), /*#__PURE__*/React.createElement("td", null, "~190"), /*#__PURE__*/React.createElement("td", null, "~69 (2.5\xD7 fewer)")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("th", {
+    scope: "row"
+  }, "Speed (median)"), /*#__PURE__*/React.createElement("td", null, "2.69s"), /*#__PURE__*/React.createElement("td", null, "2.51s"), /*#__PURE__*/React.createElement("td", null, "1.56s (1.7\xD7 faster)")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("th", {
+    scope: "row"
+  }, "Consistent on"), /*#__PURE__*/React.createElement("td", null, "Haiku+Sonnet"), /*#__PURE__*/React.createElement("td", null, "Haiku+Sonnet"), /*#__PURE__*/React.createElement("td", null, "Haiku+Sonnet")))), /*#__PURE__*/React.createElement("p", null, "Scoreboard notes shown on screen: recall is 3/3 in every arm \u2014 the model always finds the real items; the failure is scope-creep, where naive prompts promote informal commitments to action items; json-only proves format alone doesn\u2019t fix it \u2014 only the encoded scope rule does."), /*#__PURE__*/React.createElement("p", null, "Closing card: \u201CA process is a file. Declare it, run it, get the same result every time. \u2014 OpenSOP\u201D (opensop.ai \xB7 github.com/Chosen9115/opensop).")), /*#__PURE__*/React.createElement("p", {
+    className: "ed-sample-meta"
+  }, "Run it on your machine \u2014 ", /*#__PURE__*/React.createElement("code", null, "opensop bench"), " (add ", /*#__PURE__*/React.createElement("code", null, "ANTHROPIC_API_KEY"), " for a live run, or ", /*#__PURE__*/React.createElement("code", null, "--stub"), " offline). Full numbers in ", /*#__PURE__*/React.createElement("a", {
     href: "https://github.com/Chosen9115/opensop/tree/main/cli/bench",
     target: "_blank",
     rel: "noopener noreferrer"

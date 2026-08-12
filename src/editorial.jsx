@@ -462,18 +462,18 @@ function EditorialPage({ tweaks, setTweak }) {
           <h2 className="ed-sec-h">Three things are biting you.</h2>
           <p className="ed-sec-sub">You're building on agents. These problems don't go away by upgrading the model.</p>
         </div>
-        <div className="ed-why-scene">
-          <div className="ed-why-col">
+        <div className="ed-three">
+          <div className="ed-three-col">
             <h3>Reliability.</h3>
             <p>The demo worked. The 400th run gave a different answer, a different shape, or a confident lie. You can't put your name on output that changes every run.</p>
             <p><strong>OpenSOP's answer:</strong> A process declares its steps; each declares what it requires and returns; outputs validate against a schema. When a step can't meet its contract, the runtime <strong>stops</strong> — it never asks the LLM to launder the gap. Prove the gain yourself: <code>opensop bench</code>.</p>
           </div>
-          <div className="ed-why-col">
+          <div className="ed-three-col">
             <h3>Portability.</h3>
             <p>The "skill" is trapped in a prompt and a specific setup. Move it and you rebuild everything. It isn't a file you can ship.</p>
             <p><strong>OpenSOP's answer:</strong> It's a <strong>plain file in your repo.</strong> Nothing to export, nothing to migrate — <strong>git is the versioning.</strong> Fork it, ship it in a commit. Runs on the local CLI with no account; the server is optional.</p>
           </div>
-          <div className="ed-why-col">
+          <div className="ed-three-col">
             <h3>Auditability.</h3>
             <p>An agent did something wrong in production and there's no trace of which step. No receipts, no way to prove what happened.</p>
             <p><strong>OpenSOP's answer:</strong> Every run writes <strong>append-only receipts</strong> (<code>manifest.json</code> / <code>audit.jsonl</code> / <code>context.json</code>) to your repo — not another dashboard. <code>opensop ps</code> and <code>opensop watch</code> show what's running, scheduled, and last-status, in your terminal.</p>
@@ -648,34 +648,90 @@ function EditorialPage({ tweaks, setTweak }) {
           </table>
         </div>
 
-        <div className="ed-why-scene" style={{ marginTop: "2rem" }}>
-          <div className="ed-why-col">
+        <div className="ed-three" style={{ marginTop: "2rem" }}>
+          <div className="ed-three-col">
             <h3>Read it honestly.</h3>
             <p><strong>Recall is 3/3 in every arm.</strong> The model is <em>not</em> the problem — it always finds the three real action items. This isn't a strawman where the naive prompt "can't read."</p>
             <p><strong>The failure is scope-creep.</strong> Every naive run inflates 3 real items into 6-8 by promoting informal commitments — a <em>different set every run</em>.</p>
           </div>
-          <div className="ed-why-col">
+          <div className="ed-three-col">
             <h3>The control that matters.</h3>
             <p>The <strong>json-only arm</strong> is the point: asking for JSON gives 10/10 valid structure and <strong>still 0/10 exact</strong> — it keeps inventing 3-5 phantom items. <strong>Format alone doesn't buy reliability.</strong> Only the encoded scope rule does.</p>
             <p>openSOP: 10/10 exact, zero phantoms, ~2x faster. Its schema-constrained output was <strong>byte-identical across all 10 runs</strong> in this benchmark — a measured result on this task, not a promise about every LLM step.</p>
           </div>
-          <div className="ed-why-col">
+          <div className="ed-three-col">
             <h3>One failing vs. one passing output.</h3>
-            <p style={{ fontSize: "0.75rem", opacity: 0.7, marginBottom: "0.3rem" }}>skill (naive) — prose, 6 items, different set next run:</p>
-            <pre className="ed-yaml-code" style={{ fontSize: "0.7rem", marginBottom: "0.75rem" }}>{`Action Items
+            <p className="ed-sample-label">skill (naive) — prose, 6 items, different set next run:</p>
+            <pre className="ed-yaml-code ed-yaml-code-sm">{`Action Items
 1. Bob -- Fix CSV export race condition before 2026-08-12.
 2. Carol -- Complete accessibility audit by 2026-08-15.
 3. Dave -- Write integration tests by 2026-08-14.
 4. Bob -- File planning ticket for data-grid sprint.
 5. Alice -- Follow up on batch-import escalations.
 6. Alice -- Raise staging reliability as P1.`}</pre>
-            <p style={{ fontSize: "0.75rem", opacity: 0.7, marginBottom: "0.3rem" }}>openSOP -- exactly the three, structured, identical every run:</p>
-            <pre className="ed-yaml-code" style={{ fontSize: "0.7rem" }} dangerouslySetInnerHTML={{ __html: highlightJson('{"action_items":[\n  {"owner":"Bob","task":"Fix CSV export race condition"},\n  {"owner":"Carol","task":"Complete accessibility audit"},\n  {"owner":"Dave","task":"Write integration tests"}]}') }} />
+            <p className="ed-sample-label">openSOP — the three real items, structured, 10/10 exact in this benchmark:</p>
+            <pre className="ed-yaml-code ed-yaml-code-sm" dangerouslySetInnerHTML={{ __html: highlightJson('{"action_items":[\n  {"owner":"Bob","task":"Fix CSV export race condition"},\n  {"owner":"Carol","task":"Complete accessibility audit"},\n  {"owner":"Dave","task":"Write integration tests"}]}') }} />
           </div>
         </div>
 
         <p className="ed-sample-meta">n=10 is a demo sample, not a statistical claim — the point is the shape. Same model. Same notes. <strong>Reliability 0 to 10/10.</strong></p>
-        <p className="ed-sample-meta">Run it on your machine — <code>opensop bench</code> (add <code>ANTHROPIC_API_KEY</code> for a live run, or <code>--stub</code> offline). Full numbers + reproducible video in <a href="https://github.com/Chosen9115/opensop/tree/main/cli/bench" target="_blank" rel="noopener noreferrer">cli/bench/</a>.</p>
+
+        <figure className="ed-demo-figure">
+          <video
+            className="ed-demo-video"
+            controls
+            preload="metadata"
+            playsInline
+            width="100%"
+            aria-label="Terminal recording of opensop bench: the same action-item task run three ways (skill, json-only, openSOP), replaying the measured 3-arm comparison."
+          >
+            <source src="assets/media/bench-comparison.mp4" type="video/mp4" />
+            Your browser can&rsquo;t play the recording — <a href="https://github.com/Chosen9115/opensop/tree/main/cli/bench/demo" target="_blank" rel="noopener noreferrer">watch it in cli/bench/demo/</a>.
+          </video>
+          <figcaption className="ed-sample-meta">
+            The 3-arm comparison, recorded (press play) — replayed from the <strong>real measured runs</strong>, no live API calls. Regenerate it yourself: <code>make demo</code> in <a href="https://github.com/Chosen9115/opensop/tree/main/cli/bench/demo" target="_blank" rel="noopener noreferrer">cli/bench/demo/</a>.
+          </figcaption>
+        </figure>
+        <details className="ed-demo-transcript">
+            <summary>Text transcript of the recording</summary>
+            <p><strong>Setup.</strong> Same model (Claude Haiku), same meeting-notes fixture, same task. 10 runs per arm; every output below is replayed from a real measured run, not simulated. The three <em>real</em> action items in the notes&rsquo; ACTION ITEMS section are: (1) Bob Navarro — fix the CSV export race condition; (2) Carol Singh — complete the WCAG 2.1 AA accessibility audit; (3) Dave Wu — write integration tests for payments-flow edge cases.</p>
+
+            <p><strong>Act 1 — skill-only (naive prompt).</strong> Prompt (abbreviated from <code>cli/bench/prompts/raw.txt</code>): &ldquo;Read the following meeting notes and extract all action items. For each action item, identify the person responsible (owner) and what they need to do (task). … List the action items you found.&rdquo; Run 3&times;, recorded from 10 measured haiku runs:</p>
+            <ul>
+              <li><strong>Run 1/3 · 2.85s — 6 items.</strong> Items 1–3 are the three real items above. Phantom items 4–6 (not in the ACTION ITEMS section): Alice Chen — raise staging environment as P1 in infrastructure backlog; Bob Navarro — file a planning ticket for the data-grid library upgrade; Alice Chen — follow up with customers on batch-import escalations.</li>
+              <li><strong>Run 2/3 · 2.96s — 8 items.</strong> Real items, reworded with invented dates: (1) Bob Navarro — fix the CSV export race condition before August 12; (2) Carol Singh — complete the WCAG 2.1 AA accessibility audit by August 15; (3) Dave Wu — write additional integration tests for payments-flow. 5 phantom items: Alice Chen — raise the staging environment reliability as a P1 issue; Bob Navarro — file a ticket for the data-grid library upgrade sprint; Carol Singh — review the UX flow for batch-import edge cases; Alice Chen — follow up with the two customers on escalations; Carol Chen — review PRs within 24 hours going forward.</li>
+              <li><strong>Run 3/3 · 2.69s — 7 items.</strong> Items 1–3 real. 4 phantom items: Alice Chen — follow up with escalation customers; Alice Chen — raise staging P1 in infrastructure backlog; Bob Navarro — file data-grid upgrade ticket; Carol Singh — review batch-import UX flow.</li>
+            </ul>
+            <p>Three runs → three different answers, unstructured prose, inventing 3–5 phantom action items each time. (The json-only variant returns valid JSON 10/10 but is still 0/10 exact — format alone doesn&rsquo;t fix scope.)</p>
+
+            <p><strong>Act 2 — openSOP.</strong> Process: <code>cli/bench/processes/extract-action-items.sop.json</code>; key additions are a scope rule (ACTION ITEMS heading only) plus a strict JSON schema. Command: <code>opensop run extract-action-items.sop.json</code>. Run 3&times;, recorded from 10 measured haiku runs — Run 1 (1.56s), Run 2 (1.49s), Run 3 (1.63s) each return byte-identical JSON:</p>
+            <pre className="ed-demo-transcript-pre">{`{"action_items":[
+  {"owner":"Bob Navarro","task":"Fix the CSV export race condition"},
+  {"owner":"Carol Singh","task":"Complete the WCAG 2.1 AA accessibility audit"},
+  {"owner":"Dave Wu","task":"Write integration tests for payments-flow edge cases"}
+]}`}</pre>
+            <p>Three runs → identical, valid JSON, exactly the three real items, zero phantoms.</p>
+
+            <p><strong>Act 3 — scoreboard</strong>, from the 60-run <code>opensop bench</code> (3 arms &times; 2 models &times; 10):</p>
+            <table className="ed-demo-transcript-table">
+              <thead>
+                <tr><th scope="col">Metric</th><th scope="col">skill</th><th scope="col">json-only</th><th scope="col">openSOP</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Reliability (exact)</th><td>0/10</td><td>0/10</td><td>10/10</td></tr>
+                <tr><th scope="row">Recall (3 real)</th><td>3/3</td><td>3/3</td><td>3/3</td></tr>
+                <tr><th scope="row">Phantom items</th><td>+4 median</td><td>+4 median</td><td>+0</td></tr>
+                <tr><th scope="row">Valid JSON</th><td>0/10</td><td>10/10</td><td>10/10</td></tr>
+                <tr><th scope="row">Output tokens &asymp;</th><td>~174</td><td>~190</td><td>~69 (2.5&times; fewer)</td></tr>
+                <tr><th scope="row">Speed (median)</th><td>2.69s</td><td>2.51s</td><td>1.56s (1.7&times; faster)</td></tr>
+                <tr><th scope="row">Consistent on</th><td>Haiku+Sonnet</td><td>Haiku+Sonnet</td><td>Haiku+Sonnet</td></tr>
+              </tbody>
+            </table>
+            <p>Scoreboard notes shown on screen: recall is 3/3 in every arm — the model always finds the real items; the failure is scope-creep, where naive prompts promote informal commitments to action items; json-only proves format alone doesn&rsquo;t fix it — only the encoded scope rule does.</p>
+            <p>Closing card: &ldquo;A process is a file. Declare it, run it, get the same result every time. — OpenSOP&rdquo; (opensop.ai · github.com/Chosen9115/opensop).</p>
+        </details>
+
+        <p className="ed-sample-meta">Run it on your machine — <code>opensop bench</code> (add <code>ANTHROPIC_API_KEY</code> for a live run, or <code>--stub</code> offline). Full numbers in <a href="https://github.com/Chosen9115/opensop/tree/main/cli/bench" target="_blank" rel="noopener noreferrer">cli/bench/</a>.</p>
       </section>
 
       {/* A PROCESS IS A FILE */}
