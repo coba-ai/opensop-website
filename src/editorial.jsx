@@ -462,18 +462,18 @@ function EditorialPage({ tweaks, setTweak }) {
           <h2 className="ed-sec-h">Three things are biting you.</h2>
           <p className="ed-sec-sub">You're building on agents. These problems don't go away by upgrading the model.</p>
         </div>
-        <div className="ed-why-scene">
-          <div className="ed-why-col">
+        <div className="ed-three">
+          <div className="ed-three-col">
             <h3>Reliability.</h3>
             <p>The demo worked. The 400th run gave a different answer, a different shape, or a confident lie. You can't put your name on output that changes every run.</p>
             <p><strong>OpenSOP's answer:</strong> A process declares its steps; each declares what it requires and returns; outputs validate against a schema. When a step can't meet its contract, the runtime <strong>stops</strong> — it never asks the LLM to launder the gap. Prove the gain yourself: <code>opensop bench</code>.</p>
           </div>
-          <div className="ed-why-col">
+          <div className="ed-three-col">
             <h3>Portability.</h3>
             <p>The "skill" is trapped in a prompt and a specific setup. Move it and you rebuild everything. It isn't a file you can ship.</p>
             <p><strong>OpenSOP's answer:</strong> It's a <strong>plain file in your repo.</strong> Nothing to export, nothing to migrate — <strong>git is the versioning.</strong> Fork it, ship it in a commit. Runs on the local CLI with no account; the server is optional.</p>
           </div>
-          <div className="ed-why-col">
+          <div className="ed-three-col">
             <h3>Auditability.</h3>
             <p>An agent did something wrong in production and there's no trace of which step. No receipts, no way to prove what happened.</p>
             <p><strong>OpenSOP's answer:</strong> Every run writes <strong>append-only receipts</strong> (<code>manifest.json</code> / <code>audit.jsonl</code> / <code>context.json</code>) to your repo — not another dashboard. <code>opensop ps</code> and <code>opensop watch</code> show what's running, scheduled, and last-status, in your terminal.</p>
@@ -648,29 +648,29 @@ function EditorialPage({ tweaks, setTweak }) {
           </table>
         </div>
 
-        <div className="ed-why-scene" style={{ marginTop: "2rem" }}>
-          <div className="ed-why-col">
+        <div className="ed-three" style={{ marginTop: "2rem" }}>
+          <div className="ed-three-col">
             <h3>Read it honestly.</h3>
             <p><strong>Recall is 3/3 in every arm.</strong> The model is <em>not</em> the problem — it always finds the three real action items. This isn't a strawman where the naive prompt "can't read."</p>
             <p><strong>The failure is scope-creep.</strong> Every naive run inflates 3 real items into 6-8 by promoting informal commitments — a <em>different set every run</em>.</p>
           </div>
-          <div className="ed-why-col">
+          <div className="ed-three-col">
             <h3>The control that matters.</h3>
             <p>The <strong>json-only arm</strong> is the point: asking for JSON gives 10/10 valid structure and <strong>still 0/10 exact</strong> — it keeps inventing 3-5 phantom items. <strong>Format alone doesn't buy reliability.</strong> Only the encoded scope rule does.</p>
             <p>openSOP: 10/10 exact, zero phantoms, ~2x faster. Its schema-constrained output was <strong>byte-identical across all 10 runs</strong> in this benchmark — a measured result on this task, not a promise about every LLM step.</p>
           </div>
-          <div className="ed-why-col">
+          <div className="ed-three-col">
             <h3>One failing vs. one passing output.</h3>
-            <p style={{ fontSize: "0.75rem", opacity: 0.7, marginBottom: "0.3rem" }}>skill (naive) — prose, 6 items, different set next run:</p>
-            <pre className="ed-yaml-code" style={{ fontSize: "0.7rem", marginBottom: "0.75rem" }}>{`Action Items
+            <p className="ed-sample-label">skill (naive) — prose, 6 items, different set next run:</p>
+            <pre className="ed-yaml-code ed-yaml-code-sm">{`Action Items
 1. Bob -- Fix CSV export race condition before 2026-08-12.
 2. Carol -- Complete accessibility audit by 2026-08-15.
 3. Dave -- Write integration tests by 2026-08-14.
 4. Bob -- File planning ticket for data-grid sprint.
 5. Alice -- Follow up on batch-import escalations.
 6. Alice -- Raise staging reliability as P1.`}</pre>
-            <p style={{ fontSize: "0.75rem", opacity: 0.7, marginBottom: "0.3rem" }}>openSOP -- exactly the three, structured, identical every run:</p>
-            <pre className="ed-yaml-code" style={{ fontSize: "0.7rem" }} dangerouslySetInnerHTML={{ __html: highlightJson('{"action_items":[\n  {"owner":"Bob","task":"Fix CSV export race condition"},\n  {"owner":"Carol","task":"Complete accessibility audit"},\n  {"owner":"Dave","task":"Write integration tests"}]}') }} />
+            <p className="ed-sample-label">openSOP — the three real items, structured, 10/10 exact in this benchmark:</p>
+            <pre className="ed-yaml-code ed-yaml-code-sm" dangerouslySetInnerHTML={{ __html: highlightJson('{"action_items":[\n  {"owner":"Bob","task":"Fix CSV export race condition"},\n  {"owner":"Carol","task":"Complete accessibility audit"},\n  {"owner":"Dave","task":"Write integration tests"}]}') }} />
           </div>
         </div>
 
@@ -691,7 +691,8 @@ function EditorialPage({ tweaks, setTweak }) {
           <figcaption className="ed-sample-meta">
             The 3-arm comparison, recorded (press play) — replayed from the <strong>real measured runs</strong>, no live API calls. Regenerate it yourself: <code>make demo</code> in <a href="https://github.com/Chosen9115/opensop/tree/main/cli/bench/demo" target="_blank" rel="noopener noreferrer">cli/bench/demo/</a>.
           </figcaption>
-          <details className="ed-demo-transcript">
+        </figure>
+        <details className="ed-demo-transcript">
             <summary>Text transcript of the recording</summary>
             <p><strong>Setup.</strong> Same model (Claude Haiku), same meeting-notes fixture, same task. 10 runs per arm; every output below is replayed from a real measured run, not simulated. The three <em>real</em> action items in the notes&rsquo; ACTION ITEMS section are: (1) Bob Navarro — fix the CSV export race condition; (2) Carol Singh — complete the WCAG 2.1 AA accessibility audit; (3) Dave Wu — write integration tests for payments-flow edge cases.</p>
 
@@ -728,8 +729,7 @@ function EditorialPage({ tweaks, setTweak }) {
             </table>
             <p>Scoreboard notes shown on screen: recall is 3/3 in every arm — the model always finds the real items; the failure is scope-creep, where naive prompts promote informal commitments to action items; json-only proves format alone doesn&rsquo;t fix it — only the encoded scope rule does.</p>
             <p>Closing card: &ldquo;A process is a file. Declare it, run it, get the same result every time. — OpenSOP&rdquo; (opensop.ai · github.com/Chosen9115/opensop).</p>
-          </details>
-        </figure>
+        </details>
 
         <p className="ed-sample-meta">Run it on your machine — <code>opensop bench</code> (add <code>ANTHROPIC_API_KEY</code> for a live run, or <code>--stub</code> offline). Full numbers in <a href="https://github.com/Chosen9115/opensop/tree/main/cli/bench" target="_blank" rel="noopener noreferrer">cli/bench/</a>.</p>
       </section>
