@@ -3,43 +3,220 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>OpenSOP — Make your agents reliable</title>
-<meta name="description" content="Make your agents reliable. OpenSOP packages an agent's process as a file you declare, version, fork, run locally, and audit — same steps, same output contract, a receipt for every run. Local-first CLI, optional server, open spec." />
 
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+<title>OpenSOP — a process is a file</title>
+<meta name="description" content="A process is a file. It declares inputs, steps, and outputs; it is versioned, forked, executed, and audited by the tools that manage source code. Local-first CLI, optional server, open spec." />
 
-<link rel="preload" as="image" href="assets/hero-illustration.jpg" fetchpriority="high" />
-<link rel="stylesheet" href="assets/editorial.css?v=b9e832ea" />
+<link rel="canonical" href="https://opensop.ai/" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://opensop.ai/" />
+<meta property="og:title" content="OpenSOP — a process is a file" />
+<meta property="og:description" content="A process is a file. It declares inputs, steps, and outputs; it is versioned, forked, executed, and audited by the tools that manage source code." />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="OpenSOP — a process is a file" />
+<meta name="twitter:description" content="A process is a file. It declares inputs, steps, and outputs; it is versioned, forked, executed, and audited by the tools that manage source code." />
 
 <style>
-  html, body { margin: 0; padding: 0; background: #f6f5f1; font-family: "Inter", system-ui, sans-serif; }
-  *, *::before, *::after { box-sizing: border-box; }
-  #root { min-height: 100vh; background: #f6f5f1; }
+  /* Single committed palette: white ground, warm ink, burnt-amber accent.
+     No webfonts, no CDN, no external requests — the page is self-contained. */
+  :root {
+    --ground: #FFFFFF;
+    --ink:    #191512;
+    --dim:    #6E675C;
+    --amber:  #A0530A;
+    --ok:     #2F7D3F;
+    --track:  #C6BFB1;
+    --sel:    #F6E7C9;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { overflow-x: hidden; }
+
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Code",
+                 "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 0;
+    padding: clamp(2.5rem, 9vw, 6rem) clamp(1.1rem, 5vw, 3rem) 5rem;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background: var(--sel); color: var(--ink); }
+
+  main {
+    max-width: 44rem;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2.4rem;
+  }
+
+  /* Both <pre> blocks are measured and scaled to their box by script, so
+     neither can overflow and no scrollbar is ever created. */
+  .fit { width: 100%; }
+  pre.fitted { margin: 0; white-space: pre; font-size: 16px; }
+
+  pre.logo { color: var(--amber); line-height: 1.05; font-weight: 700; }
+
+  p { margin: 0; max-width: 70ch; text-wrap: pretty; }
+
+  pre.run { line-height: 1.75; color: var(--track); }
+  pre.run .cmd  { color: var(--dim); }
+  pre.run .name { color: var(--ink); }
+  pre.run .det  { color: var(--dim); }
+  pre.run .spin { color: var(--amber); }
+  pre.run .tick { color: var(--ok); }
+
+  ul {
+    list-style: none; margin: 0; padding: 0;
+    display: flex; flex-direction: column; gap: .45rem;
+  }
+  li { display: grid; grid-template-columns: 1.5em 1fr; max-width: 70ch; }
+  li .star { color: var(--amber); }
+  li b { font-weight: 700; }
+  .dim { color: var(--dim); }
+
+  nav { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+  nav a {
+    color: var(--amber); text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+  nav a:hover, nav a:focus-visible { border-bottom-color: var(--amber); }
+  nav a:focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; }
+  nav .b { color: var(--dim); }
+
+  footer { color: var(--dim); font-size: .82rem; }
 </style>
-
-<template id="__bundler_thumbnail" data-bg-color="#f6f5f1">
-  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
-    <rect width="1200" height="800" fill="#f6f5f1"/>
-    <g transform="translate(600 400)">
-      <circle r="180" fill="none" stroke="#1a1714" stroke-width="6"/>
-      <line x1="-110" y1="-60" x2="110" y2="-60" stroke="#1a1714" stroke-width="6"/>
-      <line x1="-110" y1="0"   x2="60"  y2="0"   stroke="#1a1714" stroke-width="6"/>
-      <line x1="-110" y1="60"  x2="40"  y2="60"  stroke="#d24c2a" stroke-width="6"/>
-    </g>
-    <text x="600" y="690" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="56" fill="#1a1714" font-style="italic">OpenSOP</text>
-  </svg>
-</template>
-
-<script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
-<script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
 </head>
 <body>
-<div id="root"></div>
 
-<script src="data/workflows.js"></script>
-<script src="data/recipes.js"></script>
-<script src="assets/editorial.js?v=88d9f09b"></script>
+<main>
+  <header>
+    <div class="fit">
+<pre class="fitted logo" role="img" aria-label="OpenSOP"> ██████╗ ██████╗ ███████╗███╗   ██╗███████╗ ██████╗ ██████╗
+██╔═══██╗██╔══██╗██╔════╝████╗  ██║██╔════╝██╔═══██╗██╔══██╗
+██║   ██║██████╔╝█████╗  ██╔██╗ ██║███████╗██║   ██║██████╔╝
+██║   ██║██╔═══╝ ██╔══╝  ██║╚██╗██║╚════██║██║   ██║██╔═══╝
+╚██████╔╝██║     ███████╗██║ ╚████║███████║╚██████╔╝██║
+ ╚═════╝ ╚═╝     ╚══════╝╚═╝  ╚═══╝╚══════╝ ╚═════╝ ╚═╝</pre>
+    </div>
+  </header>
+
+  <p>
+    A process is a file. It declares inputs, steps, and outputs; it is versioned, forked,
+    executed, and audited by the tools that manage source code.
+  </p>
+
+  <ul>
+    <li><span class="star">*</span><span><b>Runs locally.</b> <span class="dim">Bash and jq against a plain file. No server.</span></span></li>
+    <li><span class="star">*</span><span><b>Keeps receipts.</b> <span class="dim">What ran, in what order, with what result.</span></span></li>
+    <li><span class="star">*</span><span><b>Agents stay in scope.</b> <span class="dim">They run the steps you declared, not the ones they invent.</span></span></li>
+    <li><span class="star">*</span><span><b>Processes improve.</b> <span class="dim">Create it, evolve it. The file remembers its past.</span></span></li>
+    <li><span class="star">*</span><span><b>Never start from scratch.</b> <span class="dim">Grab a process that already works from OpenSOP Recipes.</span></span></li>
+  </ul>
+
+  <div class="fit">
+    <pre class="fitted run" role="img" aria-label="A process running: draft-post via an LLM step, publish via a shell step, then completed with receipts written."></pre>
+  </div>
+
+  <nav>
+    <span><span class="b">[</span><a href="https://github.com/Chosen9115/opensop">Documentation</a><span class="b">]</span></span>
+    <span><span class="b">[</span><a href="https://github.com/Chosen9115/opensop/tree/main/recipes">Recipes</a><span class="b">]</span></span>
+  </nav>
+
+  <footer>Apache 2.0</footer>
+</main>
+
+<script>
+(function () {
+  /* ── fit any <pre> to its box ───────────────────────────────────
+     Monospace advance varies by font, so width can't be derived from
+     em arithmetic. Measure the rendered block and scale to match. */
+  var BASE = 16;
+  function fitAll() {
+    document.querySelectorAll('pre.fitted').forEach(function (pre) {
+      var box = pre.parentElement, max = +(pre.dataset.max || 17);
+      pre.style.fontSize = BASE + 'px';
+      var natural = pre.scrollWidth;
+      if (!natural) return;
+      pre.style.fontSize = Math.min(BASE * (box.clientWidth / natural), max) + 'px';
+    });
+  }
+
+  /* ── the run ─────────────────────────────────────────────────────
+     Mirrors the CLI: step lines are `  <glyph> <id> <type>` from
+     cmd_steps, and the tail is ok() + info() — "✓ ran <name> locally
+     — completed", run:, dir:. Run ids follow _local_run_id(),
+     `date -u +%Y%m%dT%H%M%SZ-$$-$RANDOM`. */
+  var run = document.querySelector('pre.run');
+  run.dataset.max = 14;
+
+  var NAME  = 'post-to-linkedin';
+  var STEPS = [
+    { id: 'draft-post', type: 'llm'   },
+    { id: 'publish',    type: 'shell' }
+  ];
+  var PAD = 18, STAGE = 1000, HOLD = 3;
+  var SPIN = '⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏';   /* the CLI prints ⏳ here; braille reads better on a page */
+
+  var d = new Date();
+  function p2(n) { return String(n).padStart(2, '0'); }
+  var RUN_ID = d.getUTCFullYear() + p2(d.getUTCMonth() + 1) + p2(d.getUTCDate())
+             + 'T' + p2(d.getUTCHours()) + p2(d.getUTCMinutes()) + p2(d.getUTCSeconds())
+             + 'Z-' + (10000 + Math.floor(Math.random() * 55000))
+             + '-'  + Math.floor(Math.random() * 32768);
+
+  function pad(s) { return s + ' '.repeat(Math.max(1, PAD - s.length)); }
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+
+  function render(stage, tick) {
+    var out = '<span class="cmd">$ opensop run ' + NAME + '</span>\n';
+    STEPS.forEach(function (s, i) {
+      var glyph;
+      if (i < stage)        glyph = '<span class="tick">✓</span>';
+      else if (i === stage) glyph = '<span class="spin">' + SPIN[tick % SPIN.length] + '</span>';
+      else                  glyph = '<span class="det">·</span>';
+      var id = i <= stage ? '<span class="name">' + pad(s.id) + '</span>' : pad(s.id);
+      out += '  ' + glyph + ' ' + id + '<span class="det">' + s.type + '</span>\n';
+    });
+    if (stage >= STEPS.length) {
+      /* ok() + both info() lines folded onto one row — the dir is just
+         the runs directory, since the id it contains is already shown. */
+      out += '<span class="tick">✓</span> ran ' + esc(NAME) + ' locally — completed'
+           + '<span class="det">  ·  run: ' + RUN_ID + '  ·  dir: .opensop/runs/</span>';
+    }
+    return out;
+  }
+
+  /* Paint the tallest/widest frame first: the fit measures the real
+     maximum, and its height is locked in so earlier frames — which have
+     no completion line — don't make the page jump. */
+  function reserve() {
+    run.style.minHeight = '';
+    run.innerHTML = render(STEPS.length, 0);
+    fitAll();
+    run.style.minHeight = run.getBoundingClientRect().height + 'px';
+  }
+  reserve();
+  addEventListener('resize', reserve);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(reserve);
+
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var start = null, CYCLE = STEPS.length + HOLD;
+  requestAnimationFrame(function step(now) {
+    if (start === null) start = now;
+    var t = now - start;
+    run.innerHTML = render(Math.floor(t / STAGE) % CYCLE, Math.floor(t / 85));
+    requestAnimationFrame(step);
+  });
+})();
+</script>
 </body>
 </html>

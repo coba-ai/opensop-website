@@ -4,11 +4,15 @@ OpenSOP.ai marketing site — open runtime for business processes.
 
 ## Build
 
-```sh
-npm install && npm run build
-```
+There is no build. `index.html` is self-contained — styles and script are inline,
+and the page makes no external requests (no CDN, no webfonts, no analytics). Edit
+it directly and commit; that file is what GitHub Pages serves.
 
-This pre-compiles `src/editorial.jsx` via Babel into `assets/editorial.js`. Commit the compiled output; it is what GitHub Pages serves.
+The one optional script regenerates the recipe index used by `data/`:
+
+```sh
+npm install && npm run build:recipes
+```
 
 ## Deploy
 
