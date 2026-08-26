@@ -3,3 +3,11 @@ node_modules/
 *.log
 HANDOFF.md
 .playwright-mcp/
+
+# Syncthing conflict artifacts and sync metadata (local sync noise).
+*.sync-conflict-*
+.stfolder/
+.stversions/
+
+# Agent worktrees (local only — never track in the public repo).
+/.worktrees/
